@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-11-30T07:57:11Z",
+ "data_updated": "2026-11-30T16:16:59Z",
  "as_of": "2026-11-30",
- "count": 783,
+ "count": 787,
  "events": [
   {
    "id": "af-lynn-haven-christmas-tree-lighting-2026-12-01",
@@ -7868,6 +7868,29 @@
    "details_locked": true
   },
   {
+   "id": "af-the-hutchinson-island-car-swap-meet-car-truck-show-2027-01-16",
+   "title": "Pop-up market · Ft Pierce",
+   "next_date": "2027-01-16",
+   "dates": [
+    "2027-01-16",
+    "2027-01-17"
+   ],
+   "end_date": "2027-01-17",
+   "recurring": false,
+   "schedule": null,
+   "city": "Ft Pierce",
+   "county": "St. Lucie",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-the-hutchinson-island-car-swap-meet-car-truck-show-2027-01-16",
+   "details_locked": true
+  },
+  {
    "id": "af-treasure-coast-bbq-pig-jam-battle-showdown-2027-01-16",
    "title": "Pop-up market · Fort Pierce",
    "next_date": "2027-01-16",
@@ -7954,6 +7977,29 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-wesley-chapel-winter-saturday-fresh-market-2027-01-16",
+   "details_locked": true
+  },
+  {
+   "id": "af-wildlife-art-fest-2027-01-16",
+   "title": "Festival · Ft Pierce",
+   "next_date": "2027-01-16",
+   "dates": [
+    "2027-01-16",
+    "2027-01-17"
+   ],
+   "end_date": "2027-01-17",
+   "recurring": false,
+   "schedule": null,
+   "city": "Ft Pierce",
+   "county": "St. Lucie",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-wildlife-art-fest-2027-01-16",
    "details_locked": true
   },
   {
@@ -8716,6 +8762,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-punta-gorda-pirates-parrots-and-paradise-festival-2027-01-23",
+   "details_locked": true
+  },
+  {
+   "id": "af-red-rock-collectors-sports-tcg-expo-ft-lauderdale--2027-01-23",
+   "title": "Festival · Fort Lauderdale",
+   "next_date": "2027-01-23",
+   "dates": [
+    "2027-01-23"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Lauderdale",
+   "county": "Broward",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-red-rock-collectors-sports-tcg-expo-ft-lauderdale--2027-01-23",
    "details_locked": true
   },
   {
@@ -10580,6 +10648,29 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=sc-jwj-park-after-hours-galentines-2027-02-12",
+   "details_locked": true
+  },
+  {
+   "id": "af-4th-annual-hutchinson-island-marine-flea-market-se-2027-02-13",
+   "title": "Craft & art festival · Fort Pierce",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13",
+    "2027-02-14"
+   ],
+   "end_date": "2027-02-14",
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Pierce",
+   "county": "St. Lucie",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-4th-annual-hutchinson-island-marine-flea-market-se-2027-02-13",
    "details_locked": true
   },
   {
