@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mode="dark" data-auth="public" data-needs="events">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jax Vendors">
+<meta name="application-name" content="Jax Vendor Events">
+<title>Apply to a market — Jax Vendor Events</title>
+<meta name="description" content="Apply to a Florida vendor market in one form: booth type, fee, deadline and your answers go straight to the organizer. Track the decision in one place.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=bp1">
+<link rel="stylesheet" href="ui.css?v=hm1">
+<script>/* Dark / Light / Automatic, applied before paint so there is no flash */(function(){try{var m=localStorage.getItem('jve_look3')||'dark';if(m==='auto')m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(m!=='light')m='dark';var r=document.documentElement;r.setAttribute('data-look',m);r.style.colorScheme=m;}catch(e){}})();</script>
+<link rel="stylesheet" href="auth.css?v=ds1">
+<script src="ws-shell.js?v=ws1"></script>
+<script src="theme.js?v=af1"></script>
+<script src="vendor/supabase-2.118.0.js"></script>
+<script src="auth-config.js?v=au1"></script>
+<script src="auth.js?v=au2"></script>
+<script src="plan-gate.js?v=ws1"></script>
+<link rel="stylesheet" href="workspace.css?v=ws1">
+<link rel="stylesheet" href="jve.css?v=tf3">
+<link rel="stylesheet" href="fb.css?v=im1"><script src="fb.js?v=im1" defer></script>
+<script src="apply.js?v=ws4" defer></script>
+</head>
+<body>
+<div id="wsTop"></div>
+<main class="wrap ws-main" id="main">
+  <div id="apRoot">
+    <div class="ws-head"><span class="ws-kick">Vendor application</span><h1>Loading this market…</h1></div>
+    <span class="ws-skel"></span><span class="ws-skel"></span><span class="ws-skel"></span>
+  </div>
+  <noscript><div class="ws-card"><h2>Turn on JavaScript</h2><p class="sub">Applications run in your browser. You can also email admin@jaxvendorevents.com and we will pass your details to the organizer.</p></div></noscript>
+</main>
+<div id="wsFoot"></div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mode="dark" data-auth="public" data-needs="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jax Vendors">
+<meta name="application-name" content="Jax Vendor Events">
+<title>Plans &amp; features — Jax Vendor Events</title>
+<meta name="description" content="Starter is free. Vendor Pro ($6/mo) adds unlimited itineraries, calendar export, a share link and reminders. Organizer Plus ($29/mo) adds the organizer desk: applications, booth automation and revenue.">
+<link rel="canonical" href="https://jaxvendorevents.com/plans.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jax Vendor Events">
+<meta property="og:title" content="Plans &amp; features — Jax Vendor Events">
+<meta property="og:description" content="Apply free. Vendor Pro plans your whole season. Organizer Plus fills every booth automatically.">
+<meta property="og:url" content="https://jaxvendorevents.com/plans.html">
+<meta property="og:image" content="https://jaxvendorevents.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=bp1">
+<link rel="stylesheet" href="ui.css?v=hm1">
+<script>/* Dark / Light / Automatic, applied before paint so there is no flash */(function(){try{var m=localStorage.getItem('jve_look3')||'dark';if(m==='auto')m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(m!=='light')m='dark';var r=document.documentElement;r.setAttribute('data-look',m);r.style.colorScheme=m;}catch(e){}})();</script>
+<link rel="stylesheet" href="auth.css?v=ds1">
+<script src="ws-shell.js?v=ws1"></script>
+<script src="theme.js?v=af1"></script>
+<script src="vendor/supabase-2.118.0.js"></script>
+<script src="auth-config.js?v=au1"></script>
+<script src="auth.js?v=au2"></script>
+<script src="checkout.js?v=rv4" defer></script>
+<script src="plan-gate.js?v=ws1"></script>
+<link rel="stylesheet" href="workspace.css?v=ws1">
+<link rel="stylesheet" href="jve.css?v=tf2">
+<link rel="stylesheet" href="fb.css?v=im1"><script src="fb.js?v=im1" defer></script>
+</head>
+<body>
+<div id="wsTop"></div>
+<main class="wrap ws-main" id="main">
+  <div class="ws-head">
+    <span class="ws-kick">Plans &amp; features</span>
+    <h1>One place to find markets.<br><em>One place to run them.</em></h1>
+    <p>Applying is free and always will be. The plans below add the software around it: a season itinerary that keeps itself up to date, and an organizer desk that fills booths without double-booking.</p>
+  </div>
+
+  <div id="planState" class="ws-note ws-hide"></div>
+
+  <div class="ws-plans">
+    <section class="ws-plan" id="free" aria-labelledby="pFree">
+      <h2 id="pFree">Starter</h2>
+      <div class="priceline"><b>$0</b><small>forever</small></div>
+      <p>For a vendor finding their first few markets.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every market in Florida: dates, towns, fees</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Apply to any open market in one form</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>One itinerary with 3 stops</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Saved events and your directory profile</li>
+        <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Calendar export and share link</li>
+      </ul>
+      <div class="pfoot"><a class="ws-btn ghost block" href="login.html?mode=signup&next=itinerary.html">Create a free account</a></div>
+    </section>
+
+    <section class="ws-plan best" id="vendor-pro" aria-labelledby="pPro">
+      <span class="ptag">Most vendors</span>
+      <h2 id="pPro">Vendor Pro</h2>
+      <div class="priceline"><b>$6</b><small>/month</small></div>
+      <p>For the vendor working a season, not a single Saturday.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Everything in Starter</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited itineraries and stops</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Calendar file, printable run sheet per market</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A live share link for your season</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Deadline and booth-fee reminders</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Every market name, venue and apply link</li>
+      </ul>
+      <div class="pfoot"><a class="ws-btn block" href="#" data-buy="vendor-pro" id="buyPro">Get Vendor Pro</a>
+        <p class="ws-small" style="margin:8px 0 0">Card checkout by Stripe. Cancel any time.</p></div>
+    </section>
+
+    <section class="ws-plan" id="organizer-plus" aria-labelledby="pOrg">
+      <h2 id="pOrg">Organizer Plus</h2>
+      <div class="priceline"><b>$29</b><small>/month</small></div>
+      <p>For the organizer who would rather run the market than the inbox.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>The organizer desk for every market you run</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your own application form, questions and fee</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Approve, waitlist or decline in one tap</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booth limits, automatic waitlist promotion, offer expiry</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Committed and collected booth revenue, per market</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vendor itinerary tools included</li>
+      </ul>
+      <div class="pfoot"><a class="ws-btn ghost block" href="#" data-buy="organizer-plus" id="buyOrg">Get Organizer Plus</a>
+        <p class="ws-small" style="margin:8px 0 0">Booth fees still go straight to you. We take no cut.</p></div>
+    </section>
+  </div>
+
+  <section class="ws-card hi" style="margin-top:22px">
+    <h2>What each plan unlocks</h2>
+    <p class="sub">The same rules are enforced in the database, not just hidden in the browser.</p>
+    <div style="overflow-x:auto">
+      <table class="ws-table">
+        <thead><tr><th>Feature</th><th>Starter</th><th>Vendor Pro</th><th>Organizer Plus</th></tr></thead>
+        <tbody>
+          <tr><td><b>Find markets and apply</b></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td><b>Itineraries</b></td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td><b>Stops per itinerary</b></td><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><td><b>Calendar (.ics) and printable run sheet</b></td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td><b>Shared itinerary link</b></td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td><b>Deadline and fee reminders</b></td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td><b>Organizer application programs</b></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td><b>Applicant pipeline and booth automation</b></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td><b>Booth revenue report</b></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="ws-grid two">
+    <section class="ws-card"><h2>How billing works</h2><p class="sub">Subscription payments go through Stripe and are tied to your account the moment you buy, so the features switch on without waiting for an email. Cancel from the Stripe receipt link or your account page — access runs to the end of the period you paid for.</p></section>
+    <section class="ws-card"><h2>Booth fees are separate</h2><p class="sub">Vendor booth fees always go straight to the organizer, by PayPal, Venmo, Cash App, Zelle or the organizer's own payment link. Jax Vendor Events takes no cut and never holds vendor money.</p></section>
+    <section class="ws-card"><h2>Both sides of the table?</h2><p class="sub">Organizers often sell too. Organizer Plus includes the full vendor itinerary toolkit, so you do not need both plans.</p></section>
+    <section class="ws-card"><h2>Nothing to lose</h2><p class="sub">Your listings, saved events and free account stay free. Downgrading only takes back the paid extras — never your data.</p></section>
+  </div>
+
+  <div class="ws-row" style="margin-top:18px">
+    <a class="ws-btn ghost" href="account.html">My account &amp; plan</a>
+    <a class="ws-btn ghost" href="pricing.html">Featured placements</a>
+    <a class="ws-btn ghost" href="list.html">List an event</a>
+    <a class="ws-btn ghost" href="mailto:admin@jaxvendorevents.com">Ask a question</a>
+  </div>
+  <p class="ws-small" style="margin-top:14px">Looking for featured listings, newsletter sponsorship or the media kit? Those are one-off placements, not software plans — <a href="pricing.html">see pricing</a>.</p>
+</main>
+<div id="wsFoot"></div>
+<script>
+/* Highlight the plan the member already has, and point the buttons at account/login instead of a second purchase. */
+(function(){
+  var A=window.JVE_AUTH,P=window.JVE_PLAN;
+  function go(){
+    var plan=(P&&P.current)?P.current():'free';
+    var box=document.getElementById('planState');
+    var names={free:'Starter', 'vendor-pro':'Vendor Pro','organizer-plus':'Organizer Plus'};
+    if(box&&A&&A.user){
+      box.classList.remove('ws-hide');
+      box.innerHTML='You’re on <b>'+names[plan]+'</b>.'+(plan==='free'?' Applying is free — upgrade when your season outgrows three stops.':' Manage or cancel it from <a href="account.html">your account</a>.');
+    }
+    var map={'vendor-pro':'buyPro','organizer-plus':'buyOrg'};
+    Object.keys(map).forEach(function(t){
+      var b=document.getElementById(map[t]);if(!b)return;
+      var mine=plan===t||plan==='organizer-plus';
+      if(mine){b.textContent='Included in your plan';b.setAttribute('aria-disabled','true');b.removeAttribute('data-buy');b.setAttribute('href','account.html');}
+    });
+    var free=document.querySelector('.ws-plan#free');
+    if(free&&plan==='free'&&A&&A.user)free.insertAdjacentHTML('beforeend','<p class="active-note">Your current plan</p>');
+  }
+  if(P&&P.ready)P.ready.then(go);else if(A&&A.ready)A.ready.then(go);
+})();
+</script>
+</body>
+</html>

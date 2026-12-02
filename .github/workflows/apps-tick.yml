@@ -1,0 +1,34 @@
+name: Market workspace tick
+
+# The marketplace's autonomous pass, every hour at :23. No browser, no person:
+# closes programs past their deadline, expires unclaimed booth offers, hands freed booths to the
+# waitlist, trims any market approved past its limit, queues reminders and (when Knock is set up)
+# sends them. See scripts/apps_tick.py.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: apps-tick
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run one pass
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          KNOCK_API_KEY: ${{ secrets.KNOCK_API_KEY }}
+          KNOCK_WORKFLOW_KEY: ${{ secrets.KNOCK_WORKFLOW_KEY }}
+        run: python3 scripts/apps_tick.py

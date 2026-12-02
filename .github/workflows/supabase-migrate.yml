@@ -1,0 +1,41 @@
+name: Supabase migrations
+
+# Applies supabase/migrations/*.sql to the project through the Management API, tracked in
+# public.jve_migrations, so a new migration no longer waits for someone to paste it into the dashboard.
+# Needs SUPABASE_ACCESS_TOKEN (an access token) as a repo secret, plus SUPABASE_URL (the project's
+# https://<ref>.supabase.co) or SUPABASE_PROJECT_REF.
+on:
+  push:
+    paths:
+      - 'supabase/migrations/**'
+      - 'scripts/supabase_migrate.py'
+      - '.github/workflows/supabase-migrate.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what is pending'
+        type: boolean
+        default: false
+
+concurrency:
+  group: supabase-migrate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply pending migrations
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: python3 scripts/supabase_migrate.py ${{ inputs.dry_run && '--dry-run' || '' }}
