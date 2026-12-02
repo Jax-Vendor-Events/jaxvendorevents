@@ -88,10 +88,13 @@ def page(shell_parts, path, title, desc, body, ld):
            ".ar-d b{display:block;font-size:19px;color:var(--c-text)}.ar-m{min-width:0;flex:1}.ar-m b{display:block;font-size:15.5px;line-height:1.25}"
            ".ar-m small{display:block;color:var(--c-muted);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
            ".ar-t{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ar-t span{font-size:12px;padding:3px 8px;border-radius:999px;background:var(--c-raised);color:var(--c-text-2,var(--c-muted))}"
-           ".ar-t .hot{color:var(--c-accent)}.ar-h{margin:26px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}"
-           ".ar-c{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}.ar-c a{display:inline-block;padding:8px 12px;border-radius:999px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-border);color:var(--c-text);text-decoration:none;font-size:14px}"
+           ".ar-t .hot{color:var(--c-accent)}.ar-h{margin:26px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted)}"           ".ar-c{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}.ar-c a{display:inline-block;padding:8px 12px;border-radius:999px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-border);color:var(--c-text);text-decoration:none;font-size:14px}"
            ".ar-c a small{color:var(--c-muted);margin-left:4px}.ar-pro{margin:18px 0;padding:14px;border-radius:14px;background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-border)}"
-           ".ar-crumb{font-size:13px;color:var(--c-muted);margin:14px 0 0}.ar-crumb a{color:inherit}</style>")
+           ".ar-crumb{font-size:13px;color:var(--c-muted);margin:14px 0 0}.ar-crumb a{color:inherit}"
+           ".ar-t .ar-open{color:#3ec97a;box-shadow:inset 0 0 0 1px rgba(62,201,122,.42)}"
+           "</style>"
+           # availability on every row, from the same public program view the listings use
+           '<script src="/apply-btn.js?v=ap7" defer></script>')
     lds = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in ld)
     return head + css + lds + "\n" + mid + '<main class="wrap" id="main">\n' + body + "\n</main>" + tail
 
