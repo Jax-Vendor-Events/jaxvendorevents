@@ -30,6 +30,7 @@ html.locked #authwait{display:none!important}
 .amsg.ok{background:var(--freebg);color:var(--free)}
 .amsg.err{background:var(--hotbg);color:var(--hot)}
 .amsg.info{background:var(--seabg);color:var(--sea2)}
+.amsg.warn{background:var(--goldbg,rgba(242,196,107,.18));color:var(--goldc,var(--gold,#8A6300))}
 .alink{background:none;border:0;padding:0;color:var(--sea);font-weight:650;text-decoration:underline;cursor:pointer;font-size:inherit}
 .pwrap{position:relative}.pwrap input{padding-right:64px}
 .pwrap .peek{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--sea);font-weight:700;font-size:13px;padding:8px;cursor:pointer}

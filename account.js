@@ -50,15 +50,28 @@
     /* ---------- subscription ---------- */
     var links={};try{links=await (await fetch('data/checkout.json?t='+Date.now(),{cache:'no-store'})).json();}catch(_){}
     var tiers={};try{var tr=await sb.from('tiers').select('id,name,price_cents,interval,days');(tr.data||[]).forEach(function(t){tiers[t.id]=t;});}catch(_){}
-    var mem=await sb.from('memberships').select('tier,status,until,source,starts_on,stripe_subscription_id').order('created_at',{ascending:false});
+    var mem=await sb.from('memberships').select('tier,status,until,source,starts_on,stripe_subscription_id,past_due_since').order('created_at',{ascending:false});
     var today=new Date().toISOString().slice(0,10);
     var act=(mem.data||[]).filter(function(m){return m.status==='active'&&(!m.until||m.until>=today)&&m.starts_on<=today;});
     var mine=act.map(function(m){return m.tier;});
     var h='';
     if(!act.length)h='<span class="tierpill free">Free member</span>';
-    act.forEach(function(m){h+='<span class="tierpill'+(m.tier==='vendor-pro'?' gold':'')+'">'+esc(A.TIER_NAMES[m.tier]||m.tier)+(m.until?' \u00b7 until '+fmt(m.until):(m.stripe_subscription_id?' \u00b7 renews monthly':''))+'</span>';});
+    act.forEach(function(m){h+='<span class="tierpill'+(m.tier==='vendor-pro'?' gold':'')+'">'+esc(A.TIER_NAMES[m.tier]||m.tier)+(m.past_due_since?' \u00b7 payment retrying':(m.until?' \u00b7 until '+fmt(m.until):(m.stripe_subscription_id?' \u00b7 renews monthly':'')))+'</span>';});
     if(A.admin)h+='<span class="tierpill">Admin \u00b7 full access</span>';
     $('planPills').innerHTML=h;
+    /* A past_due row stays active on purpose (7-day grace), with `until` as the deadline. Say so, or the
+       member only sees a date appear on a plan they thought was paid. */
+    var grace=act.filter(function(m){return m.past_due_since;});
+    var note=$('planNote');
+    if(note){
+      if(grace.length){
+        var names=grace.map(function(m){return A.TIER_NAMES[m.tier]||m.tier;}).join(' and ');
+        var since=grace.map(function(m){return m.past_due_since;}).filter(Boolean).sort()[0];
+        var last=grace.map(function(m){return m.until;}).filter(Boolean).sort().pop();
+        note.className='amsg show warn';
+        note.textContent='Your last payment for '+names+' didn\u2019t go through'+(since?' on '+fmt(since):'')+'. We\u2019re retrying the card, so your plan keeps working'+(last?' until '+fmt(last):'')+'. Update the card from the receipt email Stripe sent, or reply to any of our emails and we\u2019ll send a fresh payment link.';
+      }else{note.className='amsg';note.textContent='';}
+    }
     var inc=FREE.slice();mine.forEach(function(t){(INCL[t]||[]).forEach(function(x){if(inc.indexOf(x)<0)inc.push(x);});});
     if(A.admin)inc.unshift('Every event name, venue and link (admin)');
     $('planIncl').innerHTML=inc.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
@@ -84,7 +97,7 @@
     (reqs.data||[]).filter(function(x){return x.kind==='new_event'&&x.status!=='approved';}).forEach(function(x){rowsE.push('<li><span class="st '+x.status+'">'+x.status+'</span> <b>'+esc((x.payload&&x.payload.name)||'New event')+'</b><small>sent '+fmt(x.created_at.slice(0,10))+(x.admin_note?' \u00b7 '+esc(x.admin_note):'')+'</small></li>');});
     $('myEvents').innerHTML=rowsE.length?rowsE.join(''):'<li><small>No listings yet. List your first event free, it usually goes live within 24 hours.</small></li>';
     var spT=['newsletter-sponsor','directory-sponsor'],spA=act.filter(function(m){return spT.indexOf(m.tier)>=0;});
-    $('spLive').innerHTML=spA.length?spA.map(function(m){return '<li><span class="st active">live</span> <b>'+esc(A.TIER_NAMES[m.tier])+'</b><small>'+(m.until?'until '+fmt(m.until):'running')+'</small></li>';}).join(''):'<li><small>No sponsor placement running.</small></li>';
+    $('spLive').innerHTML=spA.length?spA.map(function(m){return '<li><span class="st active">live</span> <b>'+esc(A.TIER_NAMES[m.tier])+'</b><small>'+(m.past_due_since?'payment retrying \u00b7 ':'')+(m.until?'until '+fmt(m.until):'running')+'</small></li>';}).join(''):'<li><small>No sponsor placement running.</small></li>';
     /* Organizer Plus: manage my listings (requests reviewed by an admin) */
     var sel=$('opEvent');
     if(sel){var bn=(p.business_name||'').toLowerCase();var opts=evs.filter(function(e){return e.verify_status!=='removed'&&e.verify_status!=='past'&&!e.locked;})
