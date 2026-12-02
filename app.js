@@ -38,6 +38,10 @@
   function inRange(e,a,b){return e.up.some(function(x){return x>=a&&x<=b;})||(e.end_date&&e.up.length&&e.up[0]<=b&&e.end_date>=a);}
   function feeLabel(e){if(e.fee_bucket==='free')return 'Free';if(!e.fee)return 'Fee not listed';if(e.fee.length<=14)return e.fee;var m=e.fee.match(/\$[\d.,]*\d/);return m?m[0]+'+':'Fee: see details';}
   function applyUrl(e){return safeUrl(e.signup_url)||safeUrl(e.apply);}
+  /* the apply button's view of the world: apply-btn.js fills JVE_APPLY.open, keyed by MARKET id, so a
+     second organizer with a program on the same event never counts twice */
+  function programsReady(){return !!(window.JVE_APPLY&&window.JVE_APPLY.ready);}
+  function programOpen(id){return !!(window.JVE_APPLY&&window.JVE_APPLY.open&&window.JVE_APPLY.open[id]);}
   /* Florida regions (theme.js JVE_REGIONS) + campus events */
   var RG=window.JVE_REGIONS||{of:function(){return 'ne';},get:function(){return 'all';},set:function(){},label:function(){return 'All Florida';},list:[{id:'all',label:'All Florida',counties:[]}]};
   /* Nov 8 2026: 'all' (All Florida) is the default view and matches every event */
@@ -56,7 +60,7 @@
       $('updBadge').title='Last refresh '+new Date(t).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' ET';}
     rel();setInterval(rel,60000);})();
   /* ---- state ---- */
-  var view='home',F={matches:false,weekend:false,'2wk':false,free:false,campus:false,dl:false,day:false};
+  var view='home',F={matches:false,weekend:false,'2wk':false,free:false,campus:false,dl:false,day:false,open:false};
   var fC=$('fCounty'),fK=$('fCat'),fS=$('fSort'),fQ=$('fQ');
   var VIEWS={home:['Find your next market','Markets, craft fairs, pop-ups and campus events across Florida.'],events:['Find Events','Search, filter and apply. Pick a region to see what’s near you.'],deadlines:['Deadlines','Apply before these close. Soonest first.'],saved:['My Saved Events','Events you hearted. Saved on this phone.'],map:['Event Map','Every market in your region by town. Tap a pin to see what’s on.']};
   function chipsOn(){return Object.keys(F).some(function(k){return F[k];})||!!fC.value||!!fK.value||!!fQ.value.trim();}
@@ -64,6 +68,7 @@
     var b=[];var cd=hasDl(e)?LG.countdown(floor,e.deadline):null;
     if(PX.featured(e.id)&&mode!=='dl') b.push('<span class="b gold">'+ico('star')+'Featured</span>');
     if(PX.spotlight(e.id)&&hasDl(e)&&(mode==='dl'||full)) b.push('<span class="b gold">'+ico('clock')+'Spotlight</span>');
+    if(programOpen(e.id)&&mode!=='dl') b.push('<span class="b ok open">'+ico('check')+'Applications open</span>');
     if(cd&&mode!=='dl'&&(dlSoon(e)||full)) b.push('<span class="b hot'+(cd.urgent?' urgent':'')+'" title="Apply by '+short(e.deadline)+'">'+ico('clock')+cd.text+'</span>');
     b.push('<span class="b fee'+(e.fee_bucket==='free'?' free':'')+'">'+esc(feeLabel(e))+'</span>');
     if(e.verified) b.push('<span class="b ok">'+ico('check')+'Checked</span>');
@@ -81,7 +86,9 @@
     var sv=isSaved(e.id),ap=applyUrl(e);
     var label=esc(e.name)+(anchor?', '+fmt(anchor):'')+', '+esc(e.city||e.county);
     var pc=(PX.featured(e.id)&&mode!=='dl'?' isfeat':'')+(PX.spotlight(e.id)&&mode==='dl'&&hasDl(e)?' isspot':'');
-    return '<article class="xc'+pc+'" style="--i:'+Math.min(i,10)+'"><button class="xhit" type="button" data-id="'+esc(e.id)+'" data-a="'+(anchor||'')+'" aria-label="'+label+': details"></button>'+dbox+
+    /* apply-btn.js upgrades this card's Apply button to the site's own form when the market has an
+       open program; a locked teaser must never offer that, so it gets no marker */
+    return '<article class="xc'+pc+'"'+(e.locked?'':' data-apply-event="'+esc(e.id)+'"')+' style="--i:'+Math.min(i,10)+'"><button class="xhit" type="button" data-id="'+esc(e.id)+'" data-a="'+(anchor||'')+'" aria-label="'+label+': details"></button>'+dbox+
       '<div class="xb"><h3>'+esc(e.name)+'</h3><p class="xm">'+ico('pin','sm')+'<span>'+place+'</span></p>'+(when?'<p class="xw">'+when+'</p>':'')+'</div>'+
       '<button class="heart'+(sv?' on':'')+'" type="button" data-save="'+esc(e.id)+'" aria-pressed="'+sv+'" aria-label="'+(sv?'Remove from saved: ':'Save: ')+esc(e.name)+'">'+HEART+'</button>'+
       '<div class="xf"><div class="xt">'+badges(e,false,mode)+'</div>'+(ap?'<a class="xapply" href="'+esc(ap)+'" target="_blank" rel="noopener" aria-label="Apply: '+esc(e.name)+' (opens organizer page)">Apply'+ico('ext','sm')+'</a>':'<button class="xapply ghost" type="button" data-id="'+esc(e.id)+'" data-a="'+(anchor||'')+'">Details</button>')+'</div>'+'</article>';
@@ -95,6 +102,7 @@
       if(F.campus&&!isCampus(e)) return;
       if(c&&e.county!==c) return;
       if(k&&e.types.indexOf(k)<0) return;
+      if(F.open&&!programOpen(e.id)) return;
       if(F.free&&e.fee_bucket!=='free') return;
       if(F.dl&&!dlSoon(e)) return;
       if(q&&[e.name,e.city,e.venue,e.county,e.organizer,e.host_agency].join(' ').toLowerCase().indexOf(q)<0) return;
@@ -125,6 +133,11 @@
   }
   function empty(art,h,p,btn){return '<div class="empty"><div class="art'+(art==='heart'?' heartart':'')+'">'+(art==='heart'?HEART:ico(art,'lg'))+'</div><h3>'+h+'</h3><p>'+p+'</p>'+(btn||'')+'</div>';}
   function render(anim){
+    /* no program data (tables not deployed, offline, first paint) = no filter to offer, and the
+       button's own decorations stay untouched */
+    var ob=document.querySelector('.xchip[data-f="open"]'),canOpen=programsReady();
+    if(ob)ob.hidden=!canOpen;
+    if(!canOpen&&F.open)F.open=false;
     var rows=filtered(),html='',s=fS.value,on=chipsOn();
     $('fClear').hidden=!on;
     Object.keys(F).forEach(function(k){var b=document.querySelector('.xchip[data-f="'+k+'"]');if(b)b.setAttribute('aria-pressed',String(F[k]));});
@@ -136,6 +149,8 @@
       if(view==='saved'&&!saved.length)html=empty('heart','No saved events yet','Tap the heart on any event to keep it here.','<a class="btn ghost" href="#events">Browse events</a>');
       else if(view!=='saved'&&!regionCount())html=emptyRegion();
       else if(view==='deadlines'&&!on)html=empty('clock','No deadlines on file','Most markets take vendors on a rolling basis. Check each event for how to apply.','<a class="btn ghost" href="#events">Browse events</a>');
+      else if(F.open&&!(fC.value||fK.value||fQ.value.trim()||F.weekend||F['2wk']||F.free||F.campus||F.dl||F.matches))
+        html=empty('check','No applications open','Every market here has closed its vendor applications. Try the whole directory again.','<button class="btn ghost" type="button" data-clear>Show all markets</button>');
       else html=empty('search','Nothing matches','Try fewer filters or another search.','<button class="btn ghost" type="button" data-clear>Clear filters</button>');
     }else if(view==='deadlines'){
       var sp=rows.filter(function(r){return PX.spotlight(r.e.id);}),rest=sp.length?rows.filter(function(r){return !PX.spotlight(r.e.id);}):rows;
@@ -151,10 +166,11 @@
     if(view==='saved'&&rows.length) html='<div class="savedbar"><span><b>'+rows.length+'</b> saved</span><button class="btn" type="button" id="icsAll">'+ico('cal','sm')+'Add all to calendar</button></div>'+html;
     var L=$('list');L.innerHTML=html;
     if(anim){L.classList.remove('xfade');void L.offsetWidth;L.classList.add('xfade');}
-    $('count').innerHTML='<b>'+rows.length+'</b> '+(view==='deadlines'?'with deadlines':view==='saved'?'saved':'event'+(rows.length===1?'':'s'))+(view==='saved'?'':' in '+esc(RG.label(region)))+(F.weekend?' · '+short(wkStart)+(wkStart!==sun?'–'+short(sun):''):F['2wk']?' · through '+short(twoWk):F.day?' · '+fmt(F.day):'');
+    $('count').innerHTML='<b>'+rows.length+'</b> '+(F.open&&view!=='saved'&&view!=='deadlines'?'market'+(rows.length===1?'':'s')+' taking applications':view==='deadlines'?'with deadlines':view==='saved'?'saved':'event'+(rows.length===1?'':'s'))+(view==='saved'?'':' in '+esc(RG.label(region)))+(F.weekend?' · '+short(wkStart)+(wkStart!==sun?'–'+short(sun):''):F['2wk']?' · through '+short(twoWk):F.day?' · '+fmt(F.day):'');
     document.dispatchEvent(new CustomEvent('jve:list',{detail:{view:view,day:F.day||null}}));
     $('fSort').parentNode.hidden=view==='deadlines';
   }
+  document.addEventListener('jve:programs',function(){render(true);});
   function setView(v,fromNav){
     if(!VIEWS[v])v='home';var changed=v!==view;view=v;
     document.body.setAttribute('data-view',v);
@@ -282,7 +298,9 @@
       row('user','Organizer',esc(e.organizer))+
       row('ext','Source',src)+
       (e.verified?'<p class="sh-note ok">'+ico('shield')+'<span>Checked'+(e.verified_on?' '+short(e.verified_on):'')+' against the '+(e.host_type?'official':'organizer\'s own')+' page. Still confirm details before you pay.</span></p>':'<p class="sh-note">'+ico('info')+'<span>Not checked yet: from a public post or web scan. Confirm with the organizer before you pay.</span></p>')+'<p class="sh-own">'+ico('star','sm')+'<span>Run this market? <a data-buy="featured-event" href="pricing.html?tier=featured-event&amp;event='+encodeURIComponent(e.name||'')+'#get-featured">Get it featured, from $20/week</a></span></p>';
-    var ap=$('shApply'),ext=ap.querySelector('svg'),dest=apply||safeUrl(e.source_url)||safeUrl(e.source);ap.classList.toggle('off',!dest);ext.style.display=dest?'':'none';
+    var ap=$('shApply'),ext=ap.querySelector('svg'),dest=apply||safeUrl(e.source_url)||safeUrl(e.source);
+    if(e.locked)ap.removeAttribute('data-apply-event');else ap.setAttribute('data-apply-event',e.id);
+    ap.classList.toggle('off',!dest);ext.style.display=dest?'':'none';
     if(dest){ap.href=dest;ap.removeAttribute('aria-disabled');ap.removeAttribute('tabindex');ap.firstChild.textContent=apply?(e.host_type?'How to sign up ':'Apply '):'Organizer page ';}
     else{ap.removeAttribute('href');ap.setAttribute('aria-disabled','true');ap.setAttribute('tabindex','-1');ap.firstChild.textContent=e.contact?'Contact organizer (see above)':'Apply link not on file yet';}
     if(e.locked){ /* teaser for free/anonymous visitors: the server never sent name, venue, organizer or links */

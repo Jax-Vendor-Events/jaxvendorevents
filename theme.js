@@ -94,8 +94,8 @@
   /* ---- the Account sheet (was "More"): account, plan, organizer + vendor tools, settings, help ---- */
   var PRIMARY=[['index.html#events','events','Find Events'],['index.html#map','map','Event Map'],['guides.html','book','Vendor Guide'],['index.html#saved','heart','My Saved Events'],['pro.html','star','Go Pro']];
   var LINKS=[
-    ['For organizers',[['list.html','send','List your event','Free · we check it against your page'],['pricing.html#organizers','star','Get featured','Top spots from $10'],['sponsor.html','kit','Sponsor media kit','Audience and placements']]],
-    ['More',[['profiles.html','users','Vendor & organizer directory','Browse vendors and markets'],['account.html#brand','user','Brand your profile','Logo, colors, photos and links'],['city.html','shield','City & county vendor signup','Official permits, fees and steps'],['guides.html','doc','Florida vendor registration guide','Sales tax + business tax, all 67 counties · free'],['newsletter.html','mail','Weekly email','New markets + deadlines every Monday · free'],['about.html','info','About Jax Vendor Events',''],['terms.html','doc','Terms',''],['privacy.html','doc','Privacy','']]]];
+    ['For organizers',[['desk.html','sliders','Organizer desk','Applications, booths and booth revenue'],['list.html','send','List your event','Free · we check it against your page'],['pricing.html#organizers','star','Get featured','Top spots from $10'],['sponsor.html','kit','Sponsor media kit','Audience and placements']]],
+    ['More',[['itinerary.html','clock','My itinerary','Markets you are working, day by day'],['apps.html','send','My applications & apply kit','Track every market in one list'],['profiles.html','users','Vendor & organizer directory','Browse vendors and markets'],['plans.html','star','Plans & features','Applications, itinerary and organizer tools'],['account.html#brand','user','Brand your profile','Logo, colors, photos and links'],['city.html','shield','City & county vendor signup','Official permits, fees and steps'],['guides.html','doc','Florida vendor registration guide','Sales tax + business tax, all 67 counties · free'],['newsletter.html','mail','Weekly email','New markets + deadlines every Monday · free'],['about.html','info','About Jax Vendor Events',''],['terms.html','doc','Terms',''],['privacy.html','doc','Privacy','']]]];
   I.events='<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>';
   I.mail='<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.2l8.2 5.8 8.2-5.8"/>';
   I.login='<path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>';
@@ -133,7 +133,9 @@
     if(p==='index.html'||p===''){var sv=(history.state||{}).v;if(h==='#map'||sv==='map')return 'map';if(h==='#saved'||sv==='saved')return 'saved';if(/^#(events|deadlines|matches)$/.test(h)||sv==='events'||sv==='deadlines')return 'events';return '';}
     if(p==='map.html')return 'map';
     if(p==='guides.html'||p==='city.html')return 'guides';
-    if(p==='pricing.html'||p==='pro.html'||p==='apps.html')return 'pro';
+    if(p==='pricing.html'||p==='pro.html'||p==='apps.html'||p==='plans.html')return p==='plans.html'?'plans':'pro';
+    if(p==='itinerary.html')return 'itinerary';
+    if(p==='desk.html')return 'desk';
     if(/^(account|login|admin|reset|welcome)\.html$/.test(p))return 'account';
     return '';}
   function markNav(){var c=current();var a=document.querySelectorAll('[data-nav]');for(var i=0;i<a.length;i++){if(a[i].getAttribute('data-nav')===c)a[i].setAttribute('aria-current','page');else a[i].removeAttribute('aria-current');}}

@@ -678,6 +678,10 @@ body[data-view=map] #home,body[data-view=map] #mycal,body[data-view=map] #list,b
 @media (min-width:880px){.jv-map-canvas{height:620px}}
 .jv-map-note{margin:10px 2px 0;color:var(--c-muted);font-size:13.5px}
 .jv-map-note a{color:var(--c-text)}
+/* availability filter over the map (map.js): same chip as the list, only once programs have loaded */
+.jv-map-ctl{position:absolute;left:12px;top:12px;z-index:600}
+.jv-map-ctl .xchip{background:var(--c-surface);box-shadow:0 4px 14px -4px rgba(0,0,0,.6),inset 0 0 0 1px var(--c-border-2)}
+.jv-mp-t .b.ok.open{display:inline-flex;margin-top:5px}
 .jv-pin{display:flex!important;align-items:center;justify-content:center;border-radius:50%;background:var(--c-accent);color:var(--c-on-accent);font:700 13px/1 var(--f-sans);box-shadow:0 0 0 4px rgba(var(--c-accent-rgb),.22),0 6px 14px -4px rgba(0,0,0,.8);border:2px solid var(--c-bg)}
 .jv-pin span{pointer-events:none}
 .marker-cluster,.marker-cluster div{background:transparent!important}

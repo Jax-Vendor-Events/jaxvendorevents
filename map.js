@@ -6,7 +6,9 @@
 (function(){
   'use strict';
   var d=document,G=window.JVE_GEO||{county:{},place:{},alias:{}};
-  var map=null,layer=null,loading=null,box=null,panel=null,lastKey=null;
+  var map=null,layer=null,loading=null,box=null,panel=null,lastKey=null,only=false,ctl=null,fitKey='';
+  /* the same map apply-btn.js fills: the map, the pins and the Apply buttons can never disagree */
+  function op(id){return !!(window.JVE_APPLY&&window.JVE_APPLY.open&&window.JVE_APPLY.open[id]);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function nk(s){s=String(s||'').toLowerCase().trim().replace(/\(.*?\)/g,'').replace(/\bsaint\b/g,'st').replace(/\bst\.?\s/g,'st ').replace(/\bcounty\b/g,'').replace(/\bft\.?\s/g,'fort ');
     return s.replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();}
@@ -38,30 +40,44 @@
   function build(){if(box)return;var anchor=d.getElementById('disc')||d.getElementById('list');if(!anchor)return;
     box=d.createElement('section');box.id='mapView';box.className='jv-map';box.setAttribute('aria-label','Events map');
     box.innerHTML='<div class="jv-map-frame"><aside class="fb-mside" id="mapSide" aria-label="Events in this map area"></aside><div id="jmap" class="jv-map-canvas" role="region" aria-label="Map of events by town"></div>'+
-      '<div class="jv-map-panel" id="mapPanel" hidden></div></div>'+
+      '<div class="jv-map-panel" id="mapPanel" hidden></div>'+
+      '<div class="jv-map-ctl"><button type="button" class="xchip" id="mapOpen" aria-pressed="false" hidden>Applications open</button></div></div>'+
       '<p class="jv-map-note" id="mapNote"></p>';
     anchor.parentNode.insertBefore(box,anchor.nextSibling);panel=d.getElementById('mapPanel');
     panel.addEventListener('click',function(e){if(e.target.closest('[data-map-close]')){panel.hidden=true;lastKey=null;}});
+    ctl=d.getElementById('mapOpen');
+    if(ctl)ctl.addEventListener('click',function(){only=!only;syncCtl();draw();});
     var sd=d.getElementById('mapSide');sd.addEventListener('click',function(e){var b=e.target.closest('[data-mid]');if(b&&window.JVE_APP)JVE_APP.open(b.getAttribute('data-mid'),b.getAttribute('data-a')||undefined);});}
-  function groups(){var A=window.JVE_APP,rows=A&&A.rows?A.rows():[],g={},n=0,off=0;
-    rows.forEach(function(r){var s=spot(r.e);if(!s){off++;return;}var k=s.label+'|'+s.county;(g[k]=g[k]||{s:s,rows:[]}).rows.push(r);n++;});
-    return {g:g,n:n,off:off};}
+  function groups(){var A=window.JVE_APP,rows=A&&A.rows?A.rows():[],g={},n=0,off=0,on=0;
+    rows.forEach(function(r){var s=spot(r.e);if(!s){off++;return;}if(op(r.e.id))on++;
+      if(only&&!op(r.e.id))return;var k=s.label+'|'+s.county;(g[k]=g[k]||{s:s,rows:[]}).rows.push(r);n++;});
+    return {g:g,n:n,off:off,on:on};}
   function pinIcon(c,cl){var sz=c<10?34:c<50?40:46;return L.divIcon({className:'jv-pin'+(cl?' jv-cl':''),html:'<span>'+c+'</span>',iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});}
   function showPanel(k,grp){lastKey=k;var p=pro(),s=grp.s,rows=grp.rows.slice(0,60);
     var h='<div class="jv-mp-head"><div><b>'+esc(s.label)+'</b><small>'+(s.town?esc(s.county)+' County · ':'')+grp.rows.length+' event'+(grp.rows.length===1?'':'s')+'</small></div><button type="button" class="jv-mp-x" data-map-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><ul class="jv-mp-list">';
     rows.forEach(function(r){var e=r.e,lock=!!e.locked,sub=[when(r.a)];
       if(!lock&&p&&e.venue)sub.push(esc(e.venue));
-      h+='<li><button type="button" data-id="'+esc(e.id)+'" data-a="'+esc(r.a||'')+'"><span class="jv-mp-d">'+esc(when(r.a))+'</span><span class="jv-mp-t"><b>'+esc(e.name)+'</b><small>'+(lock?'🔒 Venue + apply link with Pro':sub.slice(1).join(' · ')||esc(e.schedule||e.city||''))+'</small></span></button></li>';});
+      h+='<li><button type="button" data-id="'+esc(e.id)+'" data-a="'+esc(r.a||'')+'"><span class="jv-mp-d">'+esc(when(r.a))+'</span><span class="jv-mp-t"><b>'+esc(e.name)+'</b><small>'+(lock?'🔒 Venue + apply link with Pro':sub.slice(1).join(' · ')||esc(e.schedule||e.city||''))+(op(e.id)?'<span class="b ok open">Applications open</span>':'')+'</small></span></button></li>';});
     if(grp.rows.length>rows.length)h+='<li class="jv-mp-more">+'+(grp.rows.length-rows.length)+' more in the list view</li>';
     panel.innerHTML=h+'</ul>';panel.hidden=false;}
-  function draw(){if(!map)return;var r=groups(),pts=[];layer.clearLayers();
+  /* the filter only exists once a program read has landed (same rule as the list's chip) */
+  function syncCtl(){if(!ctl)return;var ready=!!(window.JVE_APPLY&&window.JVE_APPLY.ready);if(!ready)only=false;
+    ctl.hidden=!ready;ctl.setAttribute('aria-pressed',String(only));}
+  function draw(){if(!map)return;syncCtl();var r=groups(),pts=[],towns=[];layer.clearLayers();
     Object.keys(r.g).forEach(function(k){var grp=r.g[k],m=L.marker([grp.s.lat,grp.s.lng],{icon:pinIcon(grp.rows.length),title:grp.s.label+': '+grp.rows.length+' events',keyboard:true});
-      m.options.jveCount=grp.rows.length;m.on('click',function(){showPanel(k,grp);});layer.addLayer(m);pts.push([grp.s.lat,grp.s.lng]);});
-    if(pts.length)map.fitBounds(pts,{padding:[36,36],maxZoom:10});else map.setView([28.1,-82.4],6);
+      m.options.jveCount=grp.rows.length;m.on('click',function(){showPanel(k,grp);});layer.addLayer(m);pts.push([grp.s.lat,grp.s.lng]);towns.push(k);});
+    /* refit only when the towns on the map changed: a program opening or closing repaints the chips and
+       must not throw away the zoom and pan the visitor chose */
+    var sig=towns.sort().join('|');
+    if(!pts.length)map.setView([28.1,-82.4],6);
+    else if(sig!==fitKey)map.fitBounds(pts,{padding:[36,36],maxZoom:10});
+    fitKey=sig;
     if(lastKey&&r.g[lastKey])showPanel(lastKey,r.g[lastKey]);else{panel.hidden=true;lastKey=null;}
     setTimeout(side,0);
     var note=d.getElementById('mapNote');
-    note.innerHTML='<b>'+r.n+'</b> event'+(r.n===1?'':'s')+' on the map · pins show the town, not the exact venue'+(pro()?'':'. <a href="pro.html">Vendor Pro</a> unlocks names, venues and apply links.')+(r.off?' '+r.off+' without a town are in the list.':'');}
+    note.innerHTML='<b>'+r.n+'</b> event'+(r.n===1?'':'s')+' on the map · pins show the town, not the exact venue'+
+      (window.JVE_APPLY&&window.JVE_APPLY.ready?' · <b>'+r.on+'</b> taking applications'+(only?' (filtered)':''):'')+
+      (pro()?'':'. <a href="pro.html">Vendor Pro</a> unlocks names, venues and apply links.')+(r.off?' '+r.off+' without a town are in the list.':'');}
 
   /* Marketplace-style list beside the map (Nov 8 2026): the events whose town pin is inside the visible map area, soonest first.
      Same teaser rules as the pins: locked listings show only what get_site sent (no names, venues or links). */
@@ -70,7 +86,7 @@
     rows.sort(function(a,c){var x=a.r.a||'9999',y=c.r.a||'9999';return x<y?-1:x>y?1:0;});
     var h='<h5>'+rows.length+' event'+(rows.length===1?'':'s')+' in this area<small>Move or zoom the map to update the list</small></h5>';
     h+=rows.slice(0,80).map(function(x){var e=x.r.e,a=x.r.a,p=a?a.split('-'):null;
-      return '<button type="button" class="fb-ri" data-mid="'+esc(e.id)+'" data-a="'+esc(a||'')+'" data-town="'+esc(x.s.label)+'"><span class="fb-dd"><i>'+(p?MO[+p[1]-1]:'Open')+'</i><b>'+(p?+p[2]:'∞')+'</b></span><span style="min-width:0"><b>'+esc(e.name)+'</b><small>'+esc(x.s.label)+(e.fee_bucket==='free'?' · Free to vend':e.fee?' · '+esc(String(e.fee).slice(0,24)):'')+(e.locked?' · 🔒 details with Pro':'')+'</small></span></button>';}).join('');
+      return '<button type="button" class="fb-ri" data-mid="'+esc(e.id)+'" data-a="'+esc(a||'')+'"><span class="fb-dd"><i>'+(p?MO[+p[1]-1]:'Open')+'</i><b>'+(p?+p[2]:'∞')+'</b></span><span style="min-width:0"><b>'+esc(e.name)+'</b><small>'+esc(x.s.label)+(e.fee_bucket==='free'?' · Free to vend':e.fee?' · '+esc(String(e.fee).slice(0,24)):'')+(op(e.id)?'<span class="b ok open">Applications open</span>':(e.locked?' · 🔒 details with Pro':''))+'</small></span></button>';}).join('');
     if(rows.length>80)h+='<p class="fb-spl" style="padding:10px 14px">+'+(rows.length-80)+' more: zoom in, or use the list view.</p>';
     el.innerHTML=h;}
   function relayer(){if(!map||!base)return;try{map.removeLayer(base);}catch(_){}base=basemap();base.addTo(map);}
@@ -84,6 +100,8 @@
   function onView(v){if(v==='map'){init();setTimeout(function(){if(map){map.invalidateSize();}},60);}}
   d.addEventListener('jve:view',function(e){onView(e.detail);});
   d.addEventListener('jve:list',function(e){if(e.detail&&e.detail.view==='map'&&map)draw();});
+  /* a program opened or closed: repaint the pins, panels and the side list from the same read */
+  d.addEventListener('jve:programs',function(){if(map)draw();else syncCtl();});
   d.addEventListener('jve:region',function(){if(map&&window.JVE_APP&&JVE_APP.view()==='map')setTimeout(draw,50);});
   function boot(){if(window.JVE_APP&&JVE_APP.view&&JVE_APP.view()==='map')onView('map');}
   d.addEventListener('jve:app',boot);if(d.readyState!=='loading')boot();else d.addEventListener('DOMContentLoaded',boot);

@@ -45,12 +45,12 @@
 <script src="theme.js?v=af1"></script><script>/* Display: Dark / Light / Automatic (fb.js), applied before paint so there is no flash */(function(){try{var m=localStorage.getItem('jve_look3')||'dark';if(m==='auto')m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(m!=='light')m='dark';var r=document.documentElement;r.setAttribute('data-look',m);r.style.colorScheme=m;var t=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<t.length;i++){t[i].removeAttribute('media');t[i].setAttribute('content',m==='light'?'#FFFFFF':'#17191C');}}catch(e){}})();</script>
 
 <link rel="stylesheet" href="auth.css?v=ds1">
-<script src="vendor/supabase-2.118.0.js"></script><script src="auth-config.js?v=au1"></script><script src="auth.js?v=au2"></script><script src="mycal.js?v=mc6" defer></script><script src="share.js?v=sh1" defer></script><script src="track.js?v=of1" defer></script><script src="payopts.js?v=pa1" defer></script><script src="ld.js?v=pa1" defer></script><script src="geo.js?v=ds1" defer></script><script src="map.js?v=fb2" defer></script>
+<script src="vendor/supabase-2.118.0.js"></script><script src="auth-config.js?v=au1"></script><script src="auth.js?v=au2"></script><script src="apply-btn.js?v=ap7" defer></script><script src="mycal.js?v=mc6" defer></script><script src="share.js?v=sh1" defer></script><script src="track.js?v=of1" defer></script><script src="payopts.js?v=pa1" defer></script><script src="ld.js?v=pa1" defer></script><script src="geo.js?v=ds1" defer></script><script src="map.js?v=fb3" defer></script>
 <script type="jve/boot" data-src="paid.js?v=pd1"></script>
 <script type="jve/boot" data-src="checkout.js?v=rv4"></script>
 <script type="jve/boot" data-src="logic.js?v=fl1"></script>
-<script type="jve/boot" data-src="dash.js?v=lx1"></script><script type="jve/boot" data-src="app.js?v=af1"></script><script type="jve/boot" data-src="signup.js?v=ar1"></script><script type="jve/boot" data-src="brand.js?v=bp2"></script>
-<link rel="stylesheet" href="jve.css?v=tf2"><script type="jve/boot" data-src="calm.js?v=fb1"></script>
+<script type="jve/boot" data-src="dash.js?v=lx1"></script><script type="jve/boot" data-src="app.js?v=af3"></script><script type="jve/boot" data-src="signup.js?v=ar1"></script><script type="jve/boot" data-src="brand.js?v=bp2"></script>
+<link rel="stylesheet" href="jve.css?v=tf3"><script type="jve/boot" data-src="calm.js?v=fb1"></script>
 <link rel="stylesheet" href="payopts.css?v=pa1"><link rel="alternate" type="application/rss+xml" title="Jax Vendor Events: upcoming events" href="feeds/events.rss"><link rel="alternate" type="application/json" title="Events JSON (teaser)" href="api/events.json"><link rel="alternate" type="text/calendar" title="Events calendar" href="feeds/events.ics"><link rel="stylesheet" href="fb.css?v=im1"><script src="fb.js?v=im1" defer></script></head>
 <body>
 <div id="authwait" role="status" aria-live="polite"><div class="aw-box"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><b>Jax Vendor Events</b><p id="authwaitMsg">Checking your login…</p><div class="aw-spin" aria-hidden="true"></div><p><a id="authwaitBtn" class="alink" href="login.html" hidden>Log in</a></p></div></div>
@@ -73,6 +73,7 @@
     <button type="button" class="xchip" data-f="2wk" aria-pressed="false">Next 2 weeks</button>
     <button type="button" class="xchip" data-f="free" aria-pressed="false">Free</button>
     <button type="button" class="xchip" data-f="campus" aria-pressed="false">Campus</button>
+    <button type="button" class="xchip" data-f="open" id="fOpen" aria-pressed="false" hidden><svg class="ico sm" aria-hidden="true"><use href="#i-check"/></svg>Applications open</button>
     <span class="xchip xsel" id="cCounty"><span class="xl">County</span><svg class="ico sm" aria-hidden="true"><use href="#i-down"/></svg><select id="fCounty" aria-label="County"><option value="">All counties</option><option>Duval</option><option>St. Johns</option><option>Clay</option><option>Nassau</option><option>Baker</option><option>Flagler</option><option>Putnam</option></select></span>
     <span class="xchip xsel" id="cCat"><span class="xl">Category</span><svg class="ico sm" aria-hidden="true"><use href="#i-down"/></svg><select id="fCat" aria-label="Category"><option value="">All categories</option></select></span>
     <button type="button" class="xchip" data-f="dl" aria-pressed="false">Deadlines soon</button>
