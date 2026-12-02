@@ -1,0 +1,15 @@
+-- Payment grace for a declined renewal (Nov 28 2026)
+--
+-- A declined renewal is not a cancellation: Stripe keeps retrying the charge for days and most of them
+-- recover, so a `past_due` subscription must not close the plan on the first failed attempt. This
+-- column remembers when the subscription first went past due, so the grace window is counted from
+-- that first failure and the retries Stripe sends afterwards cannot extend it.
+--
+-- stripe-fulfill.js also moves the membership's `until` to past_due_since + its 7-day window while
+-- keeping the row `active`. jve_has_tier() already reads status and "until", so access stops on the
+-- deadline with no job running, and the hourly reconciliation records the lapse as a demotion. A
+-- payment that recovers clears both the marker and the deadline; `unpaid`, `canceled` and the other
+-- ended states still close the plan at once.
+--
+-- `if not exists` keeps this migration safe to re-run, like the ones before it.
+alter table public.memberships add column if not exists past_due_since date;
