@@ -1,0 +1,42 @@
+name: Stripe reconciliation
+
+# The safety net under the webhook: compares each known customer's Stripe subscriptions with the
+# memberships and plan placement windows the deliveries write, repairs the drift a missed or dead
+# delivery leaves behind, and reports every change in the log and in automation_runs. See
+# stripe-reconcile.js and scripts/stripe_reconcile.js.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only report what would change'
+        type: boolean
+        default: false
+
+concurrency:
+  group: stripe-reconcile
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install the Postgres client (outside the repo)
+        run: npm install --prefix "$RUNNER_TEMP/pg" pg@8
+      - name: Reconcile
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          STRIPE_TIER_PRICES: ${{ secrets.STRIPE_TIER_PRICES }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          NODE_PATH: ${{ runner.temp }}/pg/node_modules
+        run: node scripts/stripe_reconcile.js ${{ inputs.dry_run && '--dry-run' || '' }}
