@@ -6,131 +6,10 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-03T08:22:23Z",
- "as_of": "2026-12-03",
- "count": 785,
+ "data_updated": "2026-12-04T06:55:03Z",
+ "as_of": "2026-12-04",
+ "count": 794,
  "events": [
-  {
-   "id": "af-live-oak-christmas-on-the-square-2026-12-03",
-   "title": "Holiday market · Live Oak",
-   "next_date": "2026-12-03",
-   "dates": [
-    "2026-12-03"
-   ],
-   "end_date": null,
-   "recurring": false,
-   "schedule": null,
-   "city": "Live Oak",
-   "county": "Suwannee",
-   "region": "North Central",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": false,
-   "url": "https://jaxvendorevents.com/#e=af-live-oak-christmas-on-the-square-2026-12-03",
-   "details_locked": true
-  },
-  {
-   "id": "af-midtown-tampa-holiday-sunset-market-2026-12-03",
-   "title": "Holiday market · Tampa",
-   "next_date": "2026-12-03",
-   "dates": [
-    "2026-12-03"
-   ],
-   "end_date": null,
-   "recurring": false,
-   "schedule": null,
-   "city": "Tampa",
-   "county": "Hillsborough",
-   "region": "Tampa Bay",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=af-midtown-tampa-holiday-sunset-market-2026-12-03",
-   "details_locked": true
-  },
-  {
-   "id": "sc-artisans-faire-atlantic-beach-2026-12-03",
-   "title": "Craft & art market · Atlantic Beach",
-   "next_date": "2026-12-03",
-   "dates": [
-    "2026-12-03"
-   ],
-   "end_date": null,
-   "recurring": false,
-   "schedule": "Annual",
-   "city": "Atlantic Beach",
-   "county": "Duval",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=sc-artisans-faire-atlantic-beach-2026-12-03",
-   "details_locked": true
-  },
-  {
-   "id": "sc-ns-mayport-tree-lighting-night-market-2026-12-03",
-   "title": "Holiday market · Mayport",
-   "next_date": "2026-12-03",
-   "dates": [
-    "2026-12-03"
-   ],
-   "end_date": null,
-   "recurring": false,
-   "schedule": null,
-   "city": "Mayport",
-   "county": "Duval",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=sc-ns-mayport-tree-lighting-night-market-2026-12-03",
-   "details_locked": true
-  },
-  {
-   "id": "sc-palatka-christmas-market-2026",
-   "title": "Holiday market · Palatka",
-   "next_date": "2026-12-03",
-   "dates": [
-    "2026-12-03",
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-12",
-    "2026-12-13",
-    "2026-12-17",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20"
-   ],
-   "end_date": "2026-12-20",
-   "recurring": false,
-   "schedule": "Thu–Sun, Nov 27–Dec 20 (15 days)",
-   "city": "Palatka",
-   "county": "Putnam",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=sc-palatka-christmas-market-2026",
-   "details_locked": true
-  },
   {
    "id": "af-apopka-holiday-night-farmers-market-2026-11-20",
    "title": "Pop-up market · Apopka",
@@ -357,6 +236,28 @@
    "details_locked": true
   },
   {
+   "id": "af-thornebrook-holiday-market-2026-12-04",
+   "title": "Holiday market · Gainesville",
+   "next_date": "2026-12-04",
+   "dates": [
+    "2026-12-04"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Gainesville",
+   "county": "Alachua",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-thornebrook-holiday-market-2026-12-04",
+   "details_locked": true
+  },
+  {
    "id": "af-viera-park-market-food-trucks-2026-11-06",
    "title": "Pop-up market · Viera",
    "next_date": "2026-12-04",
@@ -502,7 +403,8 @@
     "2027-01-15",
     "2027-01-22",
     "2027-01-29",
-    "2027-02-05"
+    "2027-02-05",
+    "2027-02-12"
    ],
    "end_date": null,
    "recurring": true,
@@ -533,7 +435,8 @@
     "2027-01-15",
     "2027-01-22",
     "2027-01-29",
-    "2027-02-05"
+    "2027-02-05",
+    "2027-02-12"
    ],
    "end_date": null,
    "recurring": true,
@@ -570,6 +473,38 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=sc-nas-jax-mwr-holiday-market-2026-12-04",
+   "details_locked": true
+  },
+  {
+   "id": "sc-palatka-christmas-market-2026",
+   "title": "Holiday market · Palatka",
+   "next_date": "2026-12-04",
+   "dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "end_date": "2026-12-20",
+   "recurring": false,
+   "schedule": "Thu–Sun, Nov 27–Dec 20 (15 days)",
+   "city": "Palatka",
+   "county": "Putnam",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": true,
+   "url": "https://jaxvendorevents.com/#e=sc-palatka-christmas-market-2026",
    "details_locked": true
   },
   {
@@ -952,6 +887,28 @@
    "details_locked": true
   },
   {
+   "id": "af-hidden-gems-holiday-flea-market-2026-12-05",
+   "title": "Holiday craft & art market · Fort Lauderdale",
+   "next_date": "2026-12-05",
+   "dates": [
+    "2026-12-05"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Lauderdale",
+   "county": "Broward",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-hidden-gems-holiday-flea-market-2026-12-05",
+   "details_locked": true
+  },
+  {
    "id": "af-highway-87-holiday-market-2026-12-05",
    "title": "Holiday market · Navarre",
    "next_date": "2026-12-05",
@@ -971,6 +928,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-highway-87-holiday-market-2026-12-05",
+   "details_locked": true
+  },
+  {
+   "id": "af-jacksonville-community-market-2026-12-05",
+   "title": "Pop-up market · Jacksonville",
+   "next_date": "2026-12-05",
+   "dates": [
+    "2026-12-05"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-jacksonville-community-market-2026-12-05",
    "details_locked": true
   },
   {
@@ -1462,6 +1441,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-trinity-holiday-market-2026-12-05",
+   "details_locked": true
+  },
+  {
+   "id": "af-venice-holiday-vendor-craft-and-bake-sale-2026-12-05",
+   "title": "Holiday craft & art market · Venice",
+   "next_date": "2026-12-05",
+   "dates": [
+    "2026-12-05"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Venice",
+   "county": "Sarasota",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-venice-holiday-vendor-craft-and-bake-sale-2026-12-05",
    "details_locked": true
   },
   {
@@ -2112,6 +2113,28 @@
    "details_locked": true
   },
   {
+   "id": "af-naples-winter-farmers-market-2026-12-06",
+   "title": "Holiday farmers market · Naples",
+   "next_date": "2026-12-06",
+   "dates": [
+    "2026-12-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Naples",
+   "county": "Collier",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-naples-winter-farmers-market-2026-12-06",
+   "details_locked": true
+  },
+  {
    "id": "af-new-smyrna-beach-holiday-craft-and-vendor-show-2026-12-06",
    "title": "Holiday craft & art market · New Smyrna Beach",
    "next_date": "2026-12-06",
@@ -2518,6 +2541,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-saint-pete-gift-grab-2026-2026-12-08",
+   "details_locked": true
+  },
+  {
+   "id": "af-bonita-springs-holiday-art-and-soul-night-2026-12-09",
+   "title": "Holiday market · Bonita Springs",
+   "next_date": "2026-12-09",
+   "dates": [
+    "2026-12-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Bonita Springs",
+   "county": "Lee",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-bonita-springs-holiday-art-and-soul-night-2026-12-09",
    "details_locked": true
   },
   {
@@ -3244,6 +3289,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-elfin-craft-show-2026-12-12",
+   "details_locked": true
+  },
+  {
+   "id": "af-gainesville-caribbean-street-fest-2026-12-12",
+   "title": "Festival · Gainesville",
+   "next_date": "2026-12-12",
+   "dates": [
+    "2026-12-12"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Gainesville",
+   "county": "Alachua",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-gainesville-caribbean-street-fest-2026-12-12",
    "details_locked": true
   },
   {
@@ -4357,6 +4424,28 @@
    "details_locked": true
   },
   {
+   "id": "af-orlando-christmas-in-the-park-community-market-2026-12-13",
+   "title": "Holiday market · Orlando",
+   "next_date": "2026-12-13",
+   "dates": [
+    "2026-12-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-orlando-christmas-in-the-park-community-market-2026-12-13",
+   "details_locked": true
+  },
+  {
    "id": "af-seminole-heights-sunday-morning-holiday-market-2026-12-13",
    "title": "Holiday market · Tampa",
    "next_date": "2026-12-13",
@@ -4398,6 +4487,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-tampa-jingle-bell-bazaar-2026-12-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-west-palm-beach-winter-flea-market-days-2026-12-13",
+   "title": "Holiday craft & art market · West Palm Beach",
+   "next_date": "2026-12-13",
+   "dates": [
+    "2026-12-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "West Palm Beach",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-west-palm-beach-winter-flea-market-days-2026-12-13",
    "details_locked": true
   },
   {
@@ -4919,6 +5030,28 @@
    "details_locked": true
   },
   {
+   "id": "af-hoho-hungry-food-truck-and-vendor-party-2026-12-19",
+   "title": "Pop-up market · Lakeland",
+   "next_date": "2026-12-19",
+   "dates": [
+    "2026-12-19"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Lakeland",
+   "county": "Polk",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-hoho-hungry-food-truck-and-vendor-party-2026-12-19",
+   "details_locked": true
+  },
+  {
    "id": "af-hollywood-holiday-artwalk-2026-12-19",
    "title": "Holiday craft & art market · Hollywood",
    "next_date": "2026-12-19",
@@ -4960,6 +5093,50 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-hwy-87-holiday-market-2026-12-19",
+   "details_locked": true
+  },
+  {
+   "id": "af-labelle-christmas-market-2026-12-19",
+   "title": "Holiday market · LaBelle",
+   "next_date": "2026-12-19",
+   "dates": [
+    "2026-12-19"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "LaBelle",
+   "county": "Hendry",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-labelle-christmas-market-2026-12-19",
+   "details_locked": true
+  },
+  {
+   "id": "af-miami-holiday-jam-2026-12-19",
+   "title": "Holiday market · Miami",
+   "next_date": "2026-12-19",
+   "dates": [
+    "2026-12-19"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Miami",
+   "county": "Miami-Dade",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-miami-holiday-jam-2026-12-19",
    "details_locked": true
   },
   {
@@ -5075,6 +5252,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-sarasota-holiday-fine-art-show-2026-12-19",
+   "details_locked": true
+  },
+  {
+   "id": "af-sunny-vibes-holiday-market-2026-12-19",
+   "title": "Holiday market · Orlando",
+   "next_date": "2026-12-19",
+   "dates": [
+    "2026-12-19"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-sunny-vibes-holiday-market-2026-12-19",
    "details_locked": true
   },
   {
