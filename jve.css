@@ -665,6 +665,7 @@ footer.jv-foot .jv-fmap h2{font:650 12px/1 var(--f-sans)!important;letter-spacin
 footer.jv-foot .jv-fmap ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer.jv-foot .jv-fmap a{color:var(--c-text-2);text-decoration:none}
 footer.jv-foot .jv-fmap a:hover{color:var(--c-text)}
+footer.jv-foot .ws-copy{grid-column:1/-1;color:var(--mut);font:400 12.5px/1.4 var(--sans);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 footer.jv-foot .fsu{background:var(--c-surface)!important;border:1px solid var(--c-border)!important;border-radius:var(--r-lg)!important;padding:var(--s-4)!important;box-shadow:none!important}
 footer.jv-foot .fsu b{color:var(--c-text)}
 @media (min-width:880px){footer.jv-foot .wrap{display:grid;grid-template-columns:1.1fr 2fr;gap:var(--s-6)}footer.jv-foot .jv-fmap{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}footer.jv-foot .fsu{grid-column:1/-1}}
