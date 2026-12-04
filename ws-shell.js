@@ -42,7 +42,13 @@
   function mount(){
     var top=document.getElementById('wsTop'),foot=document.getElementById('wsFoot');
     if(!document.querySelector('.sprite'))document.body.insertAdjacentHTML('afterbegin',SPRITE);
-    if(top)top.outerHTML=TOP;
+    /* fb.js builds the scripted site bar (#fbTop) and fb.css hides header.top, so once it is
+       there mounting this header would leave a second, permanently hidden one in the DOM.
+       Drop the static header instead: the fb bar is the scripted header. */
+    if(top){
+      if(document.getElementById('fbTop'))top.remove();
+      else top.outerHTML=TOP;
+    }
     if(foot)foot.outerHTML=FOOT;
   }
   window.WS={esc:esc,pd:pd,iso:iso,today:today,nice:nice,money:money,days:days,toast:toast,mount:mount,
