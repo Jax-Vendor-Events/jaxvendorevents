@@ -22,11 +22,12 @@
  *
  * Two page states are expected behaviour rather than failures, and every run prints which pages
  * are in them so they cannot pass unobserved:
- *   gated   pages whose <html> carries class="authwait" (account, admin, city, index, join, list,
- *           newsletter, profile, profiles). auth.css hides every child of <body> except the
- *           session-check card until auth.js clears the class, and auth.js needs JavaScript.
- *           With JS off these pages show only that card, so the test asserts the card is visible
- *           and readable and leaves the covered header/footer alone.
+ *   gated   pages whose <html> carries class="authwait" and require a login (account, admin, join,
+ *           list). auth.css hides every child of <body> except the session-check card until
+ *           auth.js clears the class, and auth.js needs JavaScript, so with JS off these pages
+ *           show only that card. The test asserts the card is visible and readable and leaves the
+ *           covered header/footer alone. Public pages must never carry the class: they have to
+ *           render without a session check, with or without scripting.
  *   menu    below 880px every page except the four workspace pages hides header.top's menu behind
  *           the hamburger, which theme.js opens. With JS off there is no menu there by design;
  *           the test checks the brand instead and reports menu=js-only.
@@ -196,7 +197,7 @@ function probe() {
   };
 }
 
-function verdict(page, m, { jsOn, width }) {
+function verdict(page, m, { jsOn, width, auth }) {
   const errs = [];
   const L = `[${width}px]`;
   if (m.path.replace(/^\//, '') !== page) errs.push(`${L} navigated away to ${m.path}`);
@@ -208,6 +209,7 @@ function verdict(page, m, { jsOn, width }) {
   // That needs a reachable session check, so an offline run (or a browser with JS off) sees
   // the card; assert it is on screen and readable rather than measuring covered chrome.
   if (m.authwait) {
+    if (auth === 'public') errs.push(`${L} public page is covered by html.authwait; it must render without a session check`);
     if (!m.gate || !m.gate.visible) errs.push(`${L} authwait card is not visible on a gated page`);
     else if (m.gate.text.length < 10) errs.push(`${L} authwait card has no readable text ("${m.gate.text}")`);
     return errs;
@@ -306,7 +308,7 @@ async function pool(items, limit, fn) {
   // Pages that require a login redirect an anonymous visitor to login.html once auth.js runs.
   const AUTH = new Map(pages.map(p => {
     const head = fs.readFileSync(path.join(ROOT, p), 'utf8').slice(0, 4000);
-    const m = /data-auth="(member|admin)"/.exec(head);
+    const m = /data-auth="([a-z]+)"/.exec(head);
     return [p, m ? m[1] : null];
   }));
 
@@ -332,8 +334,9 @@ async function pool(items, limit, fn) {
           await p.evaluate(() => document.fonts.ready).catch(() => {});
           if (jsOn) await p.waitForTimeout(650);
           const m = await p.evaluate(probe);
-          const login = jsOn && !!AUTH.get(page) && m.path.replace(/^\//, '') === 'login.html';
-          if (!login) errs.push(...verdict(page, m, { jsOn, width }));
+          const auth = AUTH.get(page);
+          const login = jsOn && (auth === 'member' || auth === 'admin') && m.path.replace(/^\//, '') === 'login.html';
+          if (!login) errs.push(...verdict(page, m, { jsOn, width, auth }));
           checks += 1;
           const gate = m.authwait;
           rows.push({
