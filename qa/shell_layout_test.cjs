@@ -8,11 +8,12 @@
  * 375x812, once with JavaScript disabled and once with it enabled.
  *
  * What must hold, measured from computed styles and element boxes:
- *   JS off  one site header (header.top) on pages that carry one; at desktop width the menu
- *           links are laid out inside the header and the viewport; on the four workspace pages
- *           the menu also wraps into place at phone width instead of being clipped or hidden;
- *           one footer with a visible "Apply to a market" link; no horizontal overflow; the
- *           site font (Inter) loaded, so text is not falling back to whatever the machine has.
+ *   JS off  one site header (header.top) on pages that carry one; the menu links are laid out
+ *           inside the header and the viewport at both widths, wrapping into place at phone
+ *           width instead of being clipped or hidden; the hamburger is hidden, since only the
+ *           script can open it; one footer with a visible "Apply to a market" link; no
+ *           horizontal overflow; the site font (Inter) loaded, so text is not falling back to
+ *           whatever the machine has.
  *   JS on   exactly one *visible* site header (the fb shell bar, or header.top where fb.js is
  *           not loaded), no leftover #wsTop placeholder, no second visible bar, same footer
  *           rules. The four workspace pages must have exactly one header element in total.
@@ -20,17 +21,18 @@
  *           stays centred; workspace pages: header gutter preserved, burger hidden or clear of
  *           the menu.
  *
- * Two page states are expected behaviour rather than failures, and every run prints which pages
- * are in them so they cannot pass unobserved:
+ * One page state is expected behaviour rather than a failure, and every run prints which pages
+ * are in it so it cannot pass unobserved:
  *   gated   pages whose <html> carries class="authwait" and require a login (account, admin, join,
  *           list). auth.css hides every child of <body> except the session-check card until
  *           auth.js clears the class, and auth.js needs JavaScript, so with JS off these pages
  *           show only that card. The test asserts the card is visible and readable and leaves the
  *           covered header/footer alone. Public pages must never carry the class: they have to
  *           render without a session check, with or without scripting.
- *   menu    below 880px every page except the four workspace pages hides header.top's menu behind
- *           the hamburger, which theme.js opens. With JS off there is no menu there by design;
- *           the test checks the brand instead and reports menu=js-only.
+ *   Every page carries a <noscript> rule that hides the hamburger and wraps header.top's menu
+ *   into the header below 880px, so with scripting off the links stay reachable instead of
+ *   being hidden behind a button that cannot open. A page whose menu disappears at phone width,
+ *   or shows a hamburger that cannot work, fails.
  *
  * map.html is a zero-second redirect stub, so it is checked as source (meta refresh, no footer)
  * instead of being rendered.
@@ -246,11 +248,12 @@ function verdict(page, m, { jsOn, width, auth }) {
         if (m.links.some(l => l.r.left < 18)) errs.push(`${L} menu link flush to the viewport edge: ${Math.min(...m.links.map(l => l.r.left))}`);
         const rows = new Set(m.links.map(l => Math.round(l.r.top))).size;
         if (width === 1280 && rows !== 1) errs.push(`${L} menu spread over ${rows} rows on desktop`);
-        if (WORKSPACE.has(page) && width === 375 && rows < 2) errs.push(`${L} workspace menu did not wrap on a phone (${rows} row)`);
-      } else if (width === 1280 || WORKSPACE.has(page)) {
-        errs.push(`${L} menu hidden (display=${m.nav && m.nav.display})`);
+        if (width === 375 && rows < 2) errs.push(`${L} menu did not wrap into place on a phone (${rows} row)`);
+      } else {
+        errs.push(`${L} menu hidden (display=${m.nav && m.nav.display}); with no scripting it must wrap into the header`);
       }
-      if (WORKSPACE.has(page) && m.links.length !== 4) errs.push(`${L} workspace menu has ${m.links.length} links, want 4`);
+      if (m.links.length !== 4) errs.push(`${L} menu has ${m.links.length} links, want 4`);
+      if (navShown && m.burger && m.burger.display !== 'none') errs.push(`${L} hamburger is visible with scripting off, but only the script can open it`);
     }
     if (m.burger && m.burger.display !== 'none' && m.links.length && navShown) {
       const b = m.burger.r;
@@ -363,7 +366,7 @@ async function pool(items, limit, fn) {
 
   const gated = rows.filter(r => r.gate);
   for (const r of rows) {
-    const state = r.login ? 'login-redirect' : r.gate ? 'gated' : (r.links && r.nav === 'none' && r.width === 375 ? 'menu=js-only' : '');
+    const state = r.login ? 'login-redirect' : r.gate ? 'gated' : '';
     console.log(`${r.mode.padEnd(6)} ${String(r.width).padEnd(4)} ${r.page.padEnd(28)} headers=${r.headers}(${r.visible} visible) links=${r.links}${r.links ? ' rows=' + r.rows : ''} nav=${r.nav} footerW=${r.footerW} apply=${r.apply} scrollW=${r.scrollW} inter=${r.inter} ${state}`);
   }
   if (failures.length) {
