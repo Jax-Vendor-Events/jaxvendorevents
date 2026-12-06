@@ -6,10 +6,34 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-06T07:16:04Z",
+ "data_updated": "2026-12-06T13:45:17Z",
  "as_of": "2026-12-06",
- "count": 729,
+ "count": 733,
  "events": [
+  {
+   "id": "af-corey-avenue-arts-and-crafts-2026-12-06",
+   "title": "Craft & art market · Saint Pete Beach",
+   "next_date": "2026-12-06",
+   "dates": [
+    "2026-12-06",
+    "2027-01-02",
+    "2027-01-03"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Saint Pete Beach",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-corey-avenue-arts-and-crafts-2026-12-06",
+   "details_locked": true
+  },
   {
    "id": "af-creative-market-2026-12-05",
    "title": "Pop-up market · West Palm Beach",
@@ -15300,6 +15324,50 @@
    "details_locked": true
   },
   {
+   "id": "af-brandon-sunday-market-2027-04-25",
+   "title": "Pop-up market · Brandon",
+   "next_date": "2027-04-25",
+   "dates": [
+    "2027-04-25"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Brandon",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-brandon-sunday-market-2027-04-25",
+   "details_locked": true
+  },
+  {
+   "id": "af-lakeside-village-sunday-makers-market-2027-04-25",
+   "title": "Craft & art market · Lakeland",
+   "next_date": "2027-04-25",
+   "dates": [
+    "2027-04-25"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Lakeland",
+   "county": "Polk",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-lakeside-village-sunday-makers-market-2027-04-25",
+   "details_locked": true
+  },
+  {
    "id": "fl-0083",
    "title": "Craft & art festival · Fernandina Beach",
    "next_date": "2027-04-30",
@@ -15585,6 +15653,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-winter-haven-outdoor-saturday-market-2027-05-08",
+   "details_locked": true
+  },
+  {
+   "id": "af-brandon-mother-s-day-market-2027-05-09",
+   "title": "Pop-up market · Brandon",
+   "next_date": "2027-05-09",
+   "dates": [
+    "2027-05-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Brandon",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-brandon-mother-s-day-market-2027-05-09",
    "details_locked": true
   },
   {
