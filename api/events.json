@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-14T10:17:26Z",
- "as_of": "2026-12-14",
- "count": 662,
+ "data_updated": "2026-12-15T08:02:18Z",
+ "as_of": "2026-12-15",
+ "count": 692,
  "events": [
   {
    "id": "af-marco-island-wednesday-farmers-market-2026-12-16",
@@ -1746,6 +1746,39 @@
    "details_locked": true
   },
   {
+   "id": "af-springfield-farmers-market-jax-2026-12-20",
+   "title": "Farmers market · Jacksonville",
+   "next_date": "2026-12-20",
+   "dates": [
+    "2026-12-20",
+    "2026-12-27",
+    "2027-01-03",
+    "2027-01-10",
+    "2027-01-17",
+    "2027-01-24",
+    "2027-01-31",
+    "2027-02-07",
+    "2027-02-14",
+    "2027-02-21",
+    "2027-02-28",
+    "2027-03-07"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-springfield-farmers-market-jax-2026-12-20",
+   "details_locked": true
+  },
+  {
    "id": "af-the-maker-s-market-at-bold-bean-riverside-2026-11-15",
    "title": "Craft & art market · Jacksonville",
    "next_date": "2026-12-20",
@@ -3307,6 +3340,28 @@
    "details_locked": true
   },
   {
+   "id": "af-moon-grove-winter-farmers-market-2027-01-09",
+   "title": "Holiday farmers market · Tarpon Springs",
+   "next_date": "2027-01-09",
+   "dates": [
+    "2027-01-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-winter-farmers-market-2027-01-09",
+   "details_locked": true
+  },
+  {
    "id": "af-naples-winter-fine-art-and-craft-show-2027-01-09",
    "title": "Holiday craft & art market · Naples",
    "next_date": "2027-01-09",
@@ -3956,6 +4011,28 @@
    "details_locked": true
   },
   {
+   "id": "af-mount-dora-winter-antiques-and-collectors-extravag-2027-01-15",
+   "title": "Holiday craft & art market · Mount Dora",
+   "next_date": "2027-01-15",
+   "dates": [
+    "2027-01-15"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Mount Dora",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-mount-dora-winter-antiques-and-collectors-extravag-2027-01-15",
+   "details_locked": true
+  },
+  {
    "id": "af-nathan-benderson-winter-market-2027-01-15",
    "title": "Holiday market · Sarasota",
    "next_date": "2027-01-15",
@@ -4372,6 +4449,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-sebastian-riverfront-fine-art-and-music-festival-2027-01-16",
+   "details_locked": true
+  },
+  {
+   "id": "af-sunny-vibes-winter-market-2027-01-16",
+   "title": "Holiday market · Orlando",
+   "next_date": "2027-01-16",
+   "dates": [
+    "2027-01-16"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-sunny-vibes-winter-market-2027-01-16",
    "details_locked": true
   },
   {
@@ -5183,6 +5282,28 @@
    "details_locked": true
   },
   {
+   "id": "af-moon-grove-winter-saturday-farmers-market-2027-01-23",
+   "title": "Holiday farmers market · Tarpon Springs",
+   "next_date": "2027-01-23",
+   "dates": [
+    "2027-01-23"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-winter-saturday-farmers-market-2027-01-23",
+   "details_locked": true
+  },
+  {
    "id": "af-pinecrest-art-and-design-fair-2027-01-23",
    "title": "Festival · Pinecrest",
    "next_date": "2027-01-23",
@@ -5358,6 +5479,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-treasure-coast-fantasy-and-faerie-renaissance-fest-2027-01-23",
+   "details_locked": true
+  },
+  {
+   "id": "af-westchase-emerging-artists-and-makers-event-2027-01-23",
+   "title": "Craft & art market · Westchase",
+   "next_date": "2027-01-23",
+   "dates": [
+    "2027-01-23"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Westchase",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-westchase-emerging-artists-and-makers-event-2027-01-23",
    "details_locked": true
   },
   {
@@ -5769,6 +5912,28 @@
    "details_locked": true
   },
   {
+   "id": "af-art-on-dearborn-2027-01-30",
+   "title": "Pop-up market · Englewood",
+   "next_date": "2027-01-30",
+   "dates": [
+    "2027-01-30"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Englewood",
+   "county": "Charlotte",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-art-on-dearborn-2027-01-30",
+   "details_locked": true
+  },
+  {
    "id": "af-boca-raton-winter-fine-art-show-2027-01-30",
    "title": "Holiday craft & art market · Boca Raton",
    "next_date": "2027-01-30",
@@ -5877,6 +6042,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-orlando-family-fest-2027-01-30",
+   "details_locked": true
+  },
+  {
+   "id": "af-pinecrest-spring-bazaar-2027-01-30",
+   "title": "Craft & art market · Pinecrest",
+   "next_date": "2027-01-30",
+   "dates": [
+    "2027-01-30"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinecrest",
+   "county": "Miami-Dade",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-pinecrest-spring-bazaar-2027-01-30",
    "details_locked": true
   },
   {
@@ -6740,6 +6927,28 @@
    "details_locked": true
   },
   {
+   "id": "af-vero-beach-gardenfest-2027-02-06",
+   "title": "Pop-up market · Vero Beach",
+   "next_date": "2027-02-06",
+   "dates": [
+    "2027-02-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Vero Beach",
+   "county": "Indian River",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-vero-beach-gardenfest-2027-02-06",
+   "details_locked": true
+  },
+  {
    "id": "af-winter-haven-art-festival-2027-02-06",
    "title": "Holiday craft & art festival · Winter Haven",
    "next_date": "2027-02-06",
@@ -7296,6 +7505,50 @@
    "details_locked": true
   },
   {
+   "id": "af-cortez-commercial-fishing-festival-2027-02-13",
+   "title": "Festival · Cortez",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Cortez",
+   "county": "Manatee",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-cortez-commercial-fishing-festival-2027-02-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-deerfield-beach-pioneer-days-2027-02-13",
+   "title": "Pop-up market · Deerfield Beach",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Deerfield Beach",
+   "county": "Broward",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-deerfield-beach-pioneer-days-2027-02-13",
+   "details_locked": true
+  },
+  {
    "id": "af-deerfield-beach-weekend-renaissance-festival-2027-02-13",
    "title": "Festival · Deerfield Beach",
    "next_date": "2027-02-13",
@@ -7470,6 +7723,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-melbourne-galentine-s-girls-day-out-2027-02-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-moon-grove-farmers-market-2027-02-13",
+   "title": "Farmers market · Tarpon Springs",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-farmers-market-2027-02-13",
    "details_locked": true
   },
   {
@@ -7944,6 +8219,28 @@
    "details_locked": true
   },
   {
+   "id": "af-mount-dora-antiques-and-collectors-extravaganza-2027-02-19",
+   "title": "Craft & art market · Mount Dora",
+   "next_date": "2027-02-19",
+   "dates": [
+    "2027-02-19"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Mount Dora",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-mount-dora-antiques-and-collectors-extravaganza-2027-02-19",
+   "details_locked": true
+  },
+  {
    "id": "af-naples-national-art-fair-2027-02-19",
    "title": "Craft & art festival · Naples",
    "next_date": "2027-02-19",
@@ -8387,6 +8684,28 @@
    "details_locked": true
   },
   {
+   "id": "af-sunny-vibes-spring-market-2027-02-20",
+   "title": "Pop-up market · Orlando",
+   "next_date": "2027-02-20",
+   "dates": [
+    "2027-02-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-sunny-vibes-spring-market-2027-02-20",
+   "details_locked": true
+  },
+  {
    "id": "af-wesley-chapel-spring-saturday-fresh-market-2027-02-20",
    "title": "Pop-up market · Wesley Chapel",
    "next_date": "2027-02-20",
@@ -8406,6 +8725,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-wesley-chapel-spring-saturday-fresh-market-2027-02-20",
+   "details_locked": true
+  },
+  {
+   "id": "af-westchase-petapalooza-2027-02-20",
+   "title": "Festival · Westchase",
+   "next_date": "2027-02-20",
+   "dates": [
+    "2027-02-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Westchase",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-westchase-petapalooza-2027-02-20",
    "details_locked": true
   },
   {
@@ -8914,6 +9255,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-midtown-tampa-winter-saturday-sunshine-market-2027-02-27",
+   "details_locked": true
+  },
+  {
+   "id": "af-moon-grove-spring-saturday-farmers-market-2027-02-27",
+   "title": "Farmers market · Tarpon Springs",
+   "next_date": "2027-02-27",
+   "dates": [
+    "2027-02-27"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-spring-saturday-farmers-market-2027-02-27",
    "details_locked": true
   },
   {
@@ -10217,6 +10580,28 @@
    "details_locked": true
   },
   {
+   "id": "af-boca-raton-food-fest-and-craft-fair-2027-03-13",
+   "title": "Craft & art festival · Boca Raton",
+   "next_date": "2027-03-13",
+   "dates": [
+    "2027-03-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Boca Raton",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-boca-raton-food-fest-and-craft-fair-2027-03-13",
+   "details_locked": true
+  },
+  {
    "id": "af-bonita-springs-masters-art-festival-2027-03-13",
    "title": "Craft & art festival · Bonita Springs",
    "next_date": "2027-03-13",
@@ -10347,6 +10732,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-leesburg-arts-fuse-festival-2027-03-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-moon-grove-spring-farmers-market-2027-03-13",
+   "title": "Farmers market · Tarpon Springs",
+   "next_date": "2027-03-13",
+   "dates": [
+    "2027-03-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-spring-farmers-market-2027-03-13",
    "details_locked": true
   },
   {
@@ -11387,6 +11794,50 @@
    "details_locked": true
   },
   {
+   "id": "af-sunny-vibes-market-2027-03-20",
+   "title": "Pop-up market · Orlando",
+   "next_date": "2027-03-20",
+   "dates": [
+    "2027-03-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-sunny-vibes-market-2027-03-20",
+   "details_locked": true
+  },
+  {
+   "id": "af-tampa-oddities-and-art-market-2027-03-20",
+   "title": "Craft & art market · Tampa",
+   "next_date": "2027-03-20",
+   "dates": [
+    "2027-03-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tampa",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-tampa-oddities-and-art-market-2027-03-20",
+   "details_locked": true
+  },
+  {
    "id": "af-wesley-chapel-saturday-fresh-market-2027-03-20",
    "title": "Pop-up market · Wesley Chapel",
    "next_date": "2027-03-20",
@@ -11409,6 +11860,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-wesley-chapel-saturday-fresh-market-2027-03-20",
+   "details_locked": true
+  },
+  {
+   "id": "af-westchase-just-jewelry-2027-2027-03-20",
+   "title": "Pop-up market · Westchase",
+   "next_date": "2027-03-20",
+   "dates": [
+    "2027-03-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Westchase",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-westchase-just-jewelry-2027-2027-03-20",
    "details_locked": true
   },
   {
@@ -11743,6 +12216,28 @@
    "details_locked": true
   },
   {
+   "id": "af-mermaid-fest-2027-03-27",
+   "title": "Festival · Fort Myers Beach",
+   "next_date": "2027-03-27",
+   "dates": [
+    "2027-03-27"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Myers Beach",
+   "county": "Lee",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-mermaid-fest-2027-03-27",
+   "details_locked": true
+  },
+  {
    "id": "af-midtown-tampa-spring-sunshine-market-2027-03-27",
    "title": "Pop-up market · Tampa",
    "next_date": "2027-03-27",
@@ -11762,6 +12257,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-midtown-tampa-spring-sunshine-market-2027-03-27",
+   "details_locked": true
+  },
+  {
+   "id": "af-moon-grove-saturday-farmers-market-2027-03-27",
+   "title": "Farmers market · Tarpon Springs",
+   "next_date": "2027-03-27",
+   "dates": [
+    "2027-03-27"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Tarpon Springs",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-moon-grove-saturday-farmers-market-2027-03-27",
    "details_locked": true
   },
   {
@@ -12229,6 +12746,28 @@
    "details_locked": true
   },
   {
+   "id": "af-gulf-breeze-celebrates-the-arts-2027-04-03",
+   "title": "Pop-up market · Gulf Breeze",
+   "next_date": "2027-04-03",
+   "dates": [
+    "2027-04-03"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Gulf Breeze",
+   "county": "Santa Rosa",
+   "region": "Panhandle",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-gulf-breeze-celebrates-the-arts-2027-04-03",
+   "details_locked": true
+  },
+  {
    "id": "af-highway-87-spring-saturday-market-2027-04-03",
    "title": "Pop-up market · Navarre",
    "next_date": "2027-04-03",
@@ -12360,6 +12899,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-trinity-1st-saturday-market-2027-04-03",
+   "details_locked": true
+  },
+  {
+   "id": "af-vero-beach-oddities-and-art-market-2027-04-03",
+   "title": "Craft & art market · Vero Beach",
+   "next_date": "2027-04-03",
+   "dates": [
+    "2027-04-03"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Vero Beach",
+   "county": "Indian River",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-vero-beach-oddities-and-art-market-2027-04-03",
    "details_locked": true
   },
   {
@@ -12514,6 +13075,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-fort-walton-beach-arts-festival-2027-04-10",
+   "details_locked": true
+  },
+  {
+   "id": "af-marco-island-spring-art-in-the-park-2027-04-10",
+   "title": "Pop-up market · Marco Island",
+   "next_date": "2027-04-10",
+   "dates": [
+    "2027-04-10"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Marco Island",
+   "county": "Collier",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-marco-island-spring-art-in-the-park-2027-04-10",
    "details_locked": true
   },
   {
@@ -12914,6 +13497,28 @@
    "details_locked": true
   },
   {
+   "id": "af-sunny-vibes-saturday-market-2027-04-17",
+   "title": "Pop-up market · Orlando",
+   "next_date": "2027-04-17",
+   "dates": [
+    "2027-04-17"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-sunny-vibes-saturday-market-2027-04-17",
+   "details_locked": true
+  },
+  {
    "id": "af-tallahassee-art-festival-2027-04-17",
    "title": "Craft & art festival · Tallahassee",
    "next_date": "2027-04-17",
@@ -12933,6 +13538,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-tallahassee-art-festival-2027-04-17",
+   "details_locked": true
+  },
+  {
+   "id": "af-westchase-leaf-and-latte-plant-show-2027-04-17",
+   "title": "Pop-up market · Westchase",
+   "next_date": "2027-04-17",
+   "dates": [
+    "2027-04-17"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Westchase",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-westchase-leaf-and-latte-plant-show-2027-04-17",
    "details_locked": true
   },
   {
@@ -13579,6 +14206,28 @@
    "details_locked": true
   },
   {
+   "id": "af-tampa-hop-into-spring-craft-show-2027-05-15",
+   "title": "Craft & art market · Westchase",
+   "next_date": "2027-05-15",
+   "dates": [
+    "2027-05-15"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Westchase",
+   "county": "Hillsborough",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-tampa-hop-into-spring-craft-show-2027-05-15",
+   "details_locked": true
+  },
+  {
    "id": "af-winthrop-saturday-pop-up-market-2027-05-15",
    "title": "Pop-up market · Riverview",
    "next_date": "2027-05-15",
@@ -13708,6 +14357,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=fl-0090",
+   "details_locked": true
+  },
+  {
+   "id": "af-fort-myers-oddities-and-art-market-2027-05-29",
+   "title": "Craft & art market · Fort Myers",
+   "next_date": "2027-05-29",
+   "dates": [
+    "2027-05-29"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Myers",
+   "county": "Lee",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-fort-myers-oddities-and-art-market-2027-05-29",
    "details_locked": true
   },
   {
