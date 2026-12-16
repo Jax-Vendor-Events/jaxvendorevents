@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-15T08:02:18Z",
- "as_of": "2026-12-15",
- "count": 692,
+ "data_updated": "2026-12-16T07:03:59Z",
+ "as_of": "2026-12-16",
+ "count": 712,
  "events": [
   {
    "id": "af-marco-island-wednesday-farmers-market-2026-12-16",
@@ -105,7 +105,8 @@
     "2027-01-27",
     "2027-02-03",
     "2027-02-10",
-    "2027-02-17"
+    "2027-02-17",
+    "2027-02-24"
    ],
    "end_date": null,
    "recurring": true,
@@ -3051,6 +3052,28 @@
    "details_locked": true
   },
   {
+   "id": "af-36th-annual-all-florida-juried-art-show-opening-re-2027-01-08",
+   "title": "Craft & art market · Stuart",
+   "next_date": "2027-01-08",
+   "dates": [
+    "2027-01-08"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Stuart",
+   "county": "Martin",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-36th-annual-all-florida-juried-art-show-opening-re-2027-01-08",
+   "details_locked": true
+  },
+  {
    "id": "af-foodees-fest-2027-01-08",
    "title": "Festival · Jacksonville",
    "next_date": "2027-01-08",
@@ -4121,6 +4144,28 @@
    "details_locked": true
   },
   {
+   "id": "af-south-florida-strawberry-festival-2027-01-15",
+   "title": "Festival · Boca Raton",
+   "next_date": "2027-01-15",
+   "dates": [
+    "2027-01-15"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Boca Raton",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-south-florida-strawberry-festival-2027-01-15",
+   "details_locked": true
+  },
+  {
    "id": "af-tamiami-international-orchid-festival-2027-01-15",
    "title": "Festival · Miami",
    "next_date": "2027-01-15",
@@ -4207,6 +4252,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-fort-myers-winter-arts-and-crafts-fair-2027-01-16",
+   "details_locked": true
+  },
+  {
+   "id": "af-fort-pierce-art-festival-and-craft-show-2027-01-16",
+   "title": "Craft & art festival · Fort Pierce",
+   "next_date": "2027-01-16",
+   "dates": [
+    "2027-01-16"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Fort Pierce",
+   "county": "St. Lucie",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-fort-pierce-art-festival-and-craft-show-2027-01-16",
    "details_locked": true
   },
   {
@@ -5304,6 +5371,28 @@
    "details_locked": true
   },
   {
+   "id": "af-ocala-winter-girls-night-out-2027-01-23",
+   "title": "Holiday market · Ocala",
+   "next_date": "2027-01-23",
+   "dates": [
+    "2027-01-23"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Ocala",
+   "county": "Marion",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-ocala-winter-girls-night-out-2027-01-23",
+   "details_locked": true
+  },
+  {
    "id": "af-pinecrest-art-and-design-fair-2027-01-23",
    "title": "Festival · Pinecrest",
    "next_date": "2027-01-23",
@@ -5997,6 +6086,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-dade-city-kumquat-festival-2027-01-30",
+   "details_locked": true
+  },
+  {
+   "id": "af-melbourne-new-year-craft-and-vendor-market-2027-01-30",
+   "title": "Holiday craft & art market · Melbourne",
+   "next_date": "2027-01-30",
+   "dates": [
+    "2027-01-30"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Melbourne",
+   "county": "Brevard",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-melbourne-new-year-craft-and-vendor-market-2027-01-30",
    "details_locked": true
   },
   {
@@ -7594,6 +7705,28 @@
    "details_locked": true
   },
   {
+   "id": "af-downtown-ocala-girls-night-out-2027-02-13",
+   "title": "Pop-up market · Ocala",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Ocala",
+   "county": "Marion",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-downtown-ocala-girls-night-out-2027-02-13",
+   "details_locked": true
+  },
+  {
    "id": "af-florida-keys-seafood-festival-2027-02-13",
    "title": "Festival · Key West",
    "next_date": "2027-02-13",
@@ -8351,6 +8484,29 @@
    "details_locked": true
   },
   {
+   "id": "af-artsfest-stuart-2027-02-20",
+   "title": "Pop-up market · Stuart",
+   "next_date": "2027-02-20",
+   "dates": [
+    "2027-02-20",
+    "2027-02-21"
+   ],
+   "end_date": "2027-02-21",
+   "recurring": false,
+   "schedule": null,
+   "city": "Stuart",
+   "county": "Martin",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-artsfest-stuart-2027-02-20",
+   "details_locked": true
+  },
+  {
    "id": "af-bay-area-spring-renaissance-festival-2027-02-20",
    "title": "Festival · Dade City",
    "next_date": "2027-02-20",
@@ -8637,6 +8793,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-old-island-days-art-festival-2027-02-20",
+   "details_locked": true
+  },
+  {
+   "id": "af-port-saint-lucie-spring-craft-fair-2027-02-20",
+   "title": "Craft & art festival · Port Saint Lucie",
+   "next_date": "2027-02-20",
+   "dates": [
+    "2027-02-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Port Saint Lucie",
+   "county": "St. Lucie",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-port-saint-lucie-spring-craft-fair-2027-02-20",
    "details_locked": true
   },
   {
@@ -9368,6 +9546,28 @@
    "details_locked": true
   },
   {
+   "id": "af-slavic-food-festival-2027-02-27",
+   "title": "Festival · Longwood",
+   "next_date": "2027-02-27",
+   "dates": [
+    "2027-02-27"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Longwood",
+   "county": "Seminole",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-slavic-food-festival-2027-02-27",
+   "details_locked": true
+  },
+  {
    "id": "af-tampa-fine-art-show-2027-02-27",
    "title": "Craft & art market · Tampa",
    "next_date": "2027-02-27",
@@ -9721,6 +9921,28 @@
    "details_locked": true
   },
   {
+   "id": "af-saint-petersburg-international-folk-fair-2027-03-04",
+   "title": "Festival · Pinellas Park",
+   "next_date": "2027-03-04",
+   "dates": [
+    "2027-03-04"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinellas Park",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-petersburg-international-folk-fair-2027-03-04",
+   "details_locked": true
+  },
+  {
    "id": "af-gulfport-spring-friday-night-market-2027-03-05",
    "title": "Pop-up market · Gulfport",
    "next_date": "2027-03-05",
@@ -9961,6 +10183,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-chalo-nitka-festival-2027-03-06",
+   "details_locked": true
+  },
+  {
+   "id": "af-cocoa-village-spring-art-and-craft-fair-2027-03-06",
+   "title": "Craft & art festival · Cocoa",
+   "next_date": "2027-03-06",
+   "dates": [
+    "2027-03-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Cocoa",
+   "county": "Brevard",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-cocoa-village-spring-art-and-craft-fair-2027-03-06",
    "details_locked": true
   },
   {
@@ -10206,6 +10450,28 @@
    "details_locked": true
   },
   {
+   "id": "af-orlando-pancakes-and-booze-art-show-2027-03-06",
+   "title": "Craft & art market · Orlando",
+   "next_date": "2027-03-06",
+   "dates": [
+    "2027-03-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-orlando-pancakes-and-booze-art-show-2027-03-06",
+   "details_locked": true
+  },
+  {
    "id": "af-royal-palm-beach-spring-outdoor-green-market-and-b-2027-03-06",
    "title": "Craft & art farmers market · Royal Palm Beach",
    "next_date": "2027-03-06",
@@ -10269,6 +10535,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-sebastian-spring-fling-craft-show-2027-03-06",
+   "details_locked": true
+  },
+  {
+   "id": "af-south-florida-sugar-rush-festival-2027-03-06",
+   "title": "Festival · West Palm Beach",
+   "next_date": "2027-03-06",
+   "dates": [
+    "2027-03-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "West Palm Beach",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-south-florida-sugar-rush-festival-2027-03-06",
    "details_locked": true
   },
   {
@@ -10536,6 +10824,28 @@
    "details_locked": true
   },
   {
+   "id": "af-shamrockin-fest-2027-03-12",
+   "title": "Festival · Leesburg",
+   "next_date": "2027-03-12",
+   "dates": [
+    "2027-03-12"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Leesburg",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-shamrockin-fest-2027-03-12",
+   "details_locked": true
+  },
+  {
    "id": "af-under-the-oaks-fine-arts-show-2027-03-12",
    "title": "Pop-up market · Vero Beach",
    "next_date": "2027-03-12",
@@ -10754,6 +11064,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-moon-grove-spring-farmers-market-2027-03-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-ocala-spring-girls-night-out-2027-03-13",
+   "title": "Pop-up market · Ocala",
+   "next_date": "2027-03-13",
+   "dates": [
+    "2027-03-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Ocala",
+   "county": "Marion",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-ocala-spring-girls-night-out-2027-03-13",
    "details_locked": true
   },
   {
@@ -13144,6 +13476,28 @@
    "details_locked": true
   },
   {
+   "id": "af-ocala-girls-night-out-2027-04-10",
+   "title": "Pop-up market · Ocala",
+   "next_date": "2027-04-10",
+   "dates": [
+    "2027-04-10"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Ocala",
+   "county": "Marion",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-ocala-girls-night-out-2027-04-10",
+   "details_locked": true
+  },
+  {
    "id": "af-palmetto-artisan-market-2027-04-10",
    "title": "Craft & art market · Palmetto",
    "next_date": "2027-04-10",
@@ -14052,6 +14406,28 @@
    "details_locked": true
   },
   {
+   "id": "af-cocoa-village-art-and-craft-fair-2027-05-08",
+   "title": "Craft & art festival · Cocoa",
+   "next_date": "2027-05-08",
+   "dates": [
+    "2027-05-08"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Cocoa",
+   "county": "Brevard",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-cocoa-village-art-and-craft-fair-2027-05-08",
+   "details_locked": true
+  },
+  {
    "id": "af-downtown-bartow-antique-market-2027-05-08",
    "title": "Craft & art market · Bartow",
    "next_date": "2027-05-08",
@@ -14184,6 +14560,28 @@
    "details_locked": true
   },
   {
+   "id": "af-west-palm-beach-tattoo-and-oddities-expo-2027-05-14",
+   "title": "Festival · West Palm Beach",
+   "next_date": "2027-05-14",
+   "dates": [
+    "2027-05-14"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "West Palm Beach",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-west-palm-beach-tattoo-and-oddities-expo-2027-05-14",
+   "details_locked": true
+  },
+  {
    "id": "af-odessa-trinity-crafters-market-2027-05-15",
    "title": "Craft & art market · Odessa",
    "next_date": "2027-05-15",
@@ -14203,6 +14601,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-odessa-trinity-crafters-market-2027-05-15",
+   "details_locked": true
+  },
+  {
+   "id": "af-pensacola-pickles-wings-family-festival-2027-05-15",
+   "title": "Festival · Pensacola",
+   "next_date": "2027-05-15",
+   "dates": [
+    "2027-05-15"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pensacola",
+   "county": "Escambia",
+   "region": "Panhandle",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-pensacola-pickles-wings-family-festival-2027-05-15",
    "details_locked": true
   },
   {
@@ -15568,6 +15988,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-carrollwood-midsummer-market-2027-08-14",
+   "details_locked": true
+  },
+  {
+   "id": "af-pensacola-paradise-market-family-festival-2027-08-14",
+   "title": "Festival · Pensacola",
+   "next_date": "2027-08-14",
+   "dates": [
+    "2027-08-14"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pensacola",
+   "county": "Escambia",
+   "region": "Panhandle",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-pensacola-paradise-market-family-festival-2027-08-14",
    "details_locked": true
   }
  ]
