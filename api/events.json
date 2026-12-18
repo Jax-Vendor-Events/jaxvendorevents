@@ -6,104 +6,10 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-17T06:42:23Z",
- "as_of": "2026-12-17",
- "count": 710,
+ "data_updated": "2026-12-18T05:53:30Z",
+ "as_of": "2026-12-18",
+ "count": 709,
  "events": [
-  {
-   "id": "af-north-beaches-holiday-art-walk-2026-11-19",
-   "title": "Craft & art market · Neptune Beach",
-   "next_date": "2026-12-17",
-   "dates": [
-    "2026-12-17",
-    "2027-01-21"
-   ],
-   "end_date": null,
-   "recurring": true,
-   "schedule": "3rd Thursday monthly",
-   "city": "Neptune Beach",
-   "county": "Duval",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=af-north-beaches-holiday-art-walk-2026-11-19",
-   "details_locked": true
-  },
-  {
-   "id": "sc-european-winter-market-palm-coast-2026-12-17",
-   "title": "Holiday market · Palm Coast",
-   "next_date": "2026-12-17",
-   "dates": [
-    "2026-12-17"
-   ],
-   "end_date": null,
-   "recurring": false,
-   "schedule": null,
-   "city": "Palm Coast",
-   "county": "Flagler",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=sc-european-winter-market-palm-coast-2026-12-17",
-   "details_locked": true
-  },
-  {
-   "id": "sc-palatka-christmas-market-2026",
-   "title": "Holiday market · Palatka",
-   "next_date": "2026-12-17",
-   "dates": [
-    "2026-12-17",
-    "2026-12-18",
-    "2026-12-19",
-    "2026-12-20"
-   ],
-   "end_date": "2026-12-20",
-   "recurring": false,
-   "schedule": "Thu–Sun, Nov 27–Dec 20 (15 days)",
-   "city": "Palatka",
-   "county": "Putnam",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": null,
-   "booth_fee_range": "unknown",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=sc-palatka-christmas-market-2026",
-   "details_locked": true
-  },
-  {
-   "id": "wk-third-thursday-terminal-2026-11-19",
-   "title": "Pop-up market · Jacksonville",
-   "next_date": "2026-12-17",
-   "dates": [
-    "2026-12-17",
-    "2027-01-21",
-    "2027-02-18"
-   ],
-   "end_date": null,
-   "recurring": true,
-   "schedule": "Monthly (3rd Thursday)",
-   "city": "Jacksonville",
-   "county": "Duval",
-   "region": "Northeast",
-   "state": "FL",
-   "category": null,
-   "booth_fee": "$50/month (10x10, covered; no power)",
-   "booth_fee_range": "50plus",
-   "application_deadline": null,
-   "verified": true,
-   "url": "https://jaxvendorevents.com/#e=wk-third-thursday-terminal-2026-11-19",
-   "details_locked": true
-  },
   {
    "id": "af-buchner-s-bierhalle-weihnachtsmarkt-2026-12-04",
    "title": "Pop-up market · Jacksonville",
@@ -317,7 +223,8 @@
     "2027-01-29",
     "2027-02-05",
     "2027-02-12",
-    "2027-02-19"
+    "2027-02-19",
+    "2027-02-26"
    ],
    "end_date": null,
    "recurring": true,
@@ -348,7 +255,8 @@
     "2027-01-29",
     "2027-02-05",
     "2027-02-12",
-    "2027-02-19"
+    "2027-02-19",
+    "2027-02-26"
    ],
    "end_date": null,
    "recurring": true,
@@ -407,6 +315,30 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=sc-maple-leaf-jax-christmas-market-2026-12-18",
+   "details_locked": true
+  },
+  {
+   "id": "sc-palatka-christmas-market-2026",
+   "title": "Holiday market · Palatka",
+   "next_date": "2026-12-18",
+   "dates": [
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "end_date": "2026-12-20",
+   "recurring": false,
+   "schedule": "Thu–Sun, Nov 27–Dec 20 (15 days)",
+   "city": "Palatka",
+   "county": "Putnam",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": true,
+   "url": "https://jaxvendorevents.com/#e=sc-palatka-christmas-market-2026",
    "details_locked": true
   },
   {
@@ -4872,6 +4804,51 @@
    "application_deadline": "2026-11-09",
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=campus-usf-bull-market",
+   "details_locked": true
+  },
+  {
+   "id": "af-north-beaches-holiday-art-walk-2026-11-19",
+   "title": "Craft & art market · Neptune Beach",
+   "next_date": "2027-01-21",
+   "dates": [
+    "2027-01-21"
+   ],
+   "end_date": null,
+   "recurring": true,
+   "schedule": "3rd Thursday monthly",
+   "city": "Neptune Beach",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": true,
+   "url": "https://jaxvendorevents.com/#e=af-north-beaches-holiday-art-walk-2026-11-19",
+   "details_locked": true
+  },
+  {
+   "id": "wk-third-thursday-terminal-2026-11-19",
+   "title": "Pop-up market · Jacksonville",
+   "next_date": "2027-01-21",
+   "dates": [
+    "2027-01-21",
+    "2027-02-18"
+   ],
+   "end_date": null,
+   "recurring": true,
+   "schedule": "Monthly (3rd Thursday)",
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": "$50/month (10x10, covered; no power)",
+   "booth_fee_range": "50plus",
+   "application_deadline": null,
+   "verified": true,
+   "url": "https://jaxvendorevents.com/#e=wk-third-thursday-terminal-2026-11-19",
    "details_locked": true
   },
   {
