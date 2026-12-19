@@ -1,0 +1,42 @@
+name: Shell layout
+
+# Runs the headless-browser layout test for the shared header, footer and menus.
+# Every pull request and every push to main runs it. There is no path filter: stylesheets,
+# scripts, fonts, pages and the county generator can all change the shell.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shell-layout-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: qa
+        run: npm ci
+
+      - name: Install Chromium and its system libraries
+        working-directory: qa
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the shell layout test
+        working-directory: qa
+        run: node shell_layout_test.cjs
