@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-20T05:23:10Z",
+ "data_updated": "2026-12-20T23:43:48Z",
  "as_of": "2026-12-20",
- "count": 673,
+ "count": 674,
  "events": [
   {
    "id": "af-christmas-on-the-block-2026-12-20",
@@ -1936,6 +1936,30 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-foodees-fest-2027-01-08",
+   "details_locked": true
+  },
+  {
+   "id": "af-foodeesfest-jacksonville-florida-40-food-trucks-an-2027-01-08",
+   "title": "Craft & art market · Jacksonville",
+   "next_date": "2027-01-08",
+   "dates": [
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10"
+   ],
+   "end_date": "2027-01-10",
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-foodeesfest-jacksonville-florida-40-food-trucks-an-2027-01-08",
    "details_locked": true
   },
   {
