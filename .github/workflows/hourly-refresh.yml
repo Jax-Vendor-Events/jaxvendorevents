@@ -23,9 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # The feed push uses the "hourly-refresh-feeds-push" deploy key, which is the
+      # bypass actor on the main ruleset that requires the Shell layout check.
+      # GITHUB_TOKEN cannot bypass a required status check.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          ssh-key: ${{ secrets.FEEDS_DEPLOY_KEY }}
           persist-credentials: true
 
       - uses: actions/setup-python@v5
