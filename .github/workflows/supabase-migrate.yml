@@ -6,6 +6,7 @@ name: Supabase migrations
 # https://<ref>.supabase.co) or SUPABASE_PROJECT_REF.
 on:
   push:
+    branches: [main]
     paths:
       - 'supabase/migrations/**'
       - 'scripts/supabase_migrate.py'
@@ -26,6 +27,8 @@ permissions:
 
 jobs:
   migrate:
+    # Only main may apply migrations; a manual dispatch from a branch is skipped.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
