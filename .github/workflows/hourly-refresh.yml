@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,15 +52,46 @@ jobs:
 
       # Public teaser feeds for search engines and AI agents (api/events.json, feeds/events.ics, feeds/events.rss).
       # Built through the logged-out door (publishable key, no login), so they never carry more than the public site.
-      # Committed only when their content changed.
+      # Staged only when their content changed; the commit happens after the shell layout test.
       - name: Build public teaser feeds
+        id: feeds
         env:
           TZ: America/New_York
         run: |
           python3 scripts/build_feeds.py || exit 0
           python3 scripts/build_area_pages.py || true   # county pages for search (fl/), Nov 9 2026
           git add api/events.json feeds/events.ics feeds/events.rss fl sitemap-areas.xml about.html
-          if git diff --cached --quiet; then echo "feeds unchanged"; exit 0; fi
+          if git diff --cached --quiet; then echo "feeds unchanged"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN pushes do not trigger the Shell layout workflow, so run that test
+      # here before committing regenerated pages. A failure stops the job and commits nothing.
+      - name: Set up Node for the shell layout test
+        if: steps.feeds.outputs.changed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: qa/package-lock.json
+
+      - name: Install shell layout test dependencies
+        if: steps.feeds.outputs.changed == 'true'
+        working-directory: qa
+        run: npm ci
+
+      - name: Install Chromium and its system libraries
+        if: steps.feeds.outputs.changed == 'true'
+        working-directory: qa
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the shell layout test
+        if: steps.feeds.outputs.changed == 'true'
+        working-directory: qa
+        run: node shell_layout_test.cjs
+
+      - name: Commit and push refreshed feeds
+        if: steps.feeds.outputs.changed == 'true'
+        run: |
           git -c user.name="jve-feeds" -c user.email="admin@jaxvendorevents.com" commit -m "Public teaser feeds refreshed"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
           echo "feed push failed"; exit 0
