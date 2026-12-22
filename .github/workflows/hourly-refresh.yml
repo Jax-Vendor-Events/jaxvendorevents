@@ -62,8 +62,8 @@ jobs:
         env:
           TZ: America/New_York
         run: |
-          python3 scripts/build_feeds.py || exit 0
-          python3 scripts/build_area_pages.py || true   # county pages for search (fl/), Nov 9 2026
+          python3 scripts/build_feeds.py || exit 1
+          python3 scripts/build_area_pages.py || exit 1   # county pages for search (fl/), Nov 9 2026
           git add api/events.json feeds/events.ics feeds/events.rss fl sitemap-areas.xml about.html
           if git diff --cached --quiet; then echo "feeds unchanged"; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -98,4 +98,4 @@ jobs:
         run: |
           git -c user.name="jve-feeds" -c user.email="admin@jaxvendorevents.com" commit -m "Public teaser feeds refreshed"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
-          echo "feed push failed"; exit 0
+          echo "feed push failed"; exit 1
