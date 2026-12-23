@@ -1,0 +1,33 @@
+name: Watchdog tests
+
+# Runs the operations watchdog unit tests (Python standard library only).
+# Every pull request and every push to main runs it; the `watchdog` job is a
+# required check on main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watchdog-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the watchdog unit tests
+        run: python3 scripts/test_ops_watch.py
