@@ -348,3 +348,38 @@ memberships and plan placement windows those deliveries were supposed to write.
   no runtime dependencies. Run it by hand from the Actions tab → "Stripe
   reconciliation", or with `STRIPE_RECONCILE_DAYS=90 node scripts/stripe_reconcile.js` to sweep a
   wider window once.
+
+## Read-only operations watchdog (added Dec 22, 2026)
+
+`.github/workflows/ops-watch.yml` runs at 17 and 47 minutes past every hour and on manual dispatch.
+It uses Python's standard library and HTTP GET only. It has no Supabase or Stripe secrets, writes
+nothing to the database, and uses only read permissions (`actions: read` for run history;
+`contents: read` for checkout).
+
+- **Scheduled workflows:** for `find-new.yml`, `hourly-refresh.yml`, `apps-tick.yml` and
+  `stripe-reconcile.yml`, it reads the latest scheduled run on `main` from the GitHub Actions API.
+  "Latest" means the newest run by creation time. It fails when no scheduled run exists, when the
+  latest scheduled run failed/cancelled/timed out, when a queued or in-progress run is older than
+  the stale limit (measured from creation), or when the latest success finished more than the stale
+  limit ago (150 minutes for hourly jobs, 240 minutes for find-new).
+- **Public endpoints:** homepage, `api/events.json`, `feeds/events.ics` and `feeds/events.rss`. The
+  check requires HTTPS (plain HTTP is allowed only for loopback tests), rejects credentials and
+  fragments, allows at most two same-site safe redirects (same host and port; no HTTPS downgrade or
+  cross-site redirect), enforces a 20-second timeout and a 5 MB response cap, checks status 200 and
+  content type, and validates feed structure (JSON keys, count match, required event fields, event
+  keys limited to the public schema allowlist in `api/events.schema.json`, dates and links; balanced
+  ICS calendar/events with `SUMMARY` and `DTSTART` in each event; valid RSS XML with items and no
+  DTD).
+- **Stripe webhook (optional):** skipped unless `JVE_WEBHOOK_HEALTH_URL` is set. Do not guess the
+  host: GitHub Pages is static and cannot receive webhooks. Set it as a repository Actions variable
+  to the real health URL (for example `https://<host>/stripe/webhook`). The check requires HTTP 200,
+  JSON content type, and `{"configured": true}`; a 503 or a static HTML page fails.
+- **Run it locally:** `python3 scripts/ops_watch.py` (optional `JVE_BASE_URL`, `GITHUB_REPOSITORY`,
+  `GITHUB_TOKEN`, `JVE_WEBHOOK_HEALTH_URL`). Unit tests: `python3 scripts/test_ops_watch.py`.
+  `.github/workflows/watchdog-tests.yml` runs those tests on every pull request and push to `main`;
+  its `watchdog` job is a required PR check. The bundled QA suites run with `npm test --prefix qa`.
+- **Limits:** the watchdog runs inside GitHub Actions, so it cannot detect a full GitHub Actions
+  outage or its own missed schedule. It does not send a separate alert webhook or deduplicate
+  alerts. A failed check shows as a red Actions run with an `::error` annotation and a failed
+  summary line. The owner must configure GitHub notifications, or an independent dead-man monitor,
+  for real alerting.

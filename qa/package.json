@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scenarios.cjs && node reconcile_test.cjs && node tick_test.cjs && node stripe_test.cjs && node cache_versions_test.cjs && node applybtn_test.cjs"
   },
   "keywords": [],
   "author": "",
