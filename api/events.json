@@ -6,8 +6,8 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-22T06:52:48Z",
- "as_of": "2026-12-22",
+ "data_updated": "2026-12-23T06:31:21Z",
+ "as_of": "2026-12-23",
  "count": 660,
  "events": [
   {
@@ -73,7 +73,8 @@
     "2027-02-03",
     "2027-02-10",
     "2027-02-17",
-    "2027-02-24"
+    "2027-02-24",
+    "2027-03-03"
    ],
    "end_date": null,
    "recurring": true,
@@ -1366,7 +1367,8 @@
    "next_date": "2027-01-06",
    "dates": [
     "2027-01-06",
-    "2027-02-03"
+    "2027-02-03",
+    "2027-03-03"
    ],
    "end_date": null,
    "recurring": true,
