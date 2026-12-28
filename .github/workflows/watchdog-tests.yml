@@ -1,8 +1,8 @@
 name: Watchdog tests
 
-# Runs the operations watchdog unit tests (Python standard library only).
-# Every pull request and every push to main runs it; the `watchdog` job is a
-# required check on main.
+# Runs the operations watchdog and scheduled-job unit tests (Python standard
+# library only). Every pull request and every push to main runs it; the
+# `watchdog` job is a required check on main.
 on:
   push:
     branches: [main]
@@ -31,3 +31,6 @@ jobs:
 
       - name: Run the watchdog unit tests
         run: python3 scripts/test_ops_watch.py
+
+      - name: Run the scheduled-job unit tests
+        run: python3 scripts/test_scheduled_jobs.py

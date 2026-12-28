@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 import ops_watch as ow
 
 NOW = dt.datetime(2026, 12, 22, 12, 0, 0, tzinfo=dt.timezone.utc)
+FEED_TODAY = dt.date(2026, 12, 22)
 WEBHOOK_URL = "https://hooks.example.test/stripe/webhook"
 
 
@@ -72,6 +73,7 @@ def feed_json(events=None, **top):
     doc = {
         "name": "Jax Vendor Events public event feed",
         "home": "https://jaxvendorevents.com/",
+        "as_of": "2026-12-22",
         "count": len(events),
         "events": events,
     }
@@ -82,6 +84,11 @@ def feed_json(events=None, **top):
 def read_repo(*parts):
     with open(os.path.join(ROOT, *parts), encoding="utf-8", newline="") as f:
         return f.read()
+
+
+def real_feed_today():
+    doc = json.loads(read_repo("api", "events.json"))
+    return dt.date.fromisoformat(doc["as_of"])
 
 
 class FakeResponse:
@@ -255,22 +262,23 @@ class WorkflowTests(unittest.TestCase):
 
 class FeedTests(unittest.TestCase):
     def test_real_feeds_and_allowlist_matches_schema(self):
-        self.assertIn("events", ow.validate_json_feed(read_repo("api", "events.json")))
-        self.assertIn("events", ow.validate_ics(read_repo("feeds", "events.ics")))
-        self.assertIn("items", ow.validate_rss(read_repo("feeds", "events.rss")))
+        today = real_feed_today()
+        self.assertIn("events", ow.validate_json_feed(read_repo("api", "events.json"), today=today))
+        self.assertIn("events", ow.validate_ics(read_repo("feeds", "events.ics"), today=today))
+        self.assertIn("items", ow.validate_rss(read_repo("feeds", "events.rss"), today=today))
         schema = json.loads(read_repo("api", "events.schema.json"))["$defs"]["event"]
         self.assertIs(schema.get("additionalProperties"), False)
         self.assertEqual(set(ow.EVENT_ALLOWED_KEYS), set(schema["properties"]))
         self.assertEqual(set(ow.EVENT_REQUIRED_KEYS), set(schema["required"]))
 
     def test_json_feed_rejects_private_fields_and_bad_values(self):
-        self.assertIn("events", ow.validate_json_feed(feed_json()))
+        self.assertIn("events", ow.validate_json_feed(feed_json(), today=FEED_TODAY))
         with self.assertRaises(ow.CheckError):
-            ow.validate_json_feed(feed_json(count=2))
+            ow.validate_json_feed(feed_json(count=2), today=FEED_TODAY)
         missing = valid_event()
         del missing["url"]
         with self.assertRaises(ow.CheckError):
-            ow.validate_json_feed(feed_json([missing]))
+            ow.validate_json_feed(feed_json([missing]), today=FEED_TODAY)
         bad_fields = [
             ("venue", "secret"),
             ("venue_name", "secret"),
@@ -295,20 +303,41 @@ class FeedTests(unittest.TestCase):
         for key, value in bad_fields:
             with self.subTest(key=key, value=value):
                 with self.assertRaises(ow.CheckError):
-                    ow.validate_json_feed(feed_json([valid_event(**{key: value})]))
+                    ow.validate_json_feed(feed_json([valid_event(**{key: value})]), today=FEED_TODAY)
         mismatch = valid_event(next_date="2026-12-24")
         with self.assertRaises(ow.CheckError):
-            ow.validate_json_feed(feed_json([mismatch]))
+            ow.validate_json_feed(feed_json([mismatch]), today=FEED_TODAY)
+
+    def test_json_feed_checks_freshness_and_future_dates(self):
+        with self.assertRaises(ow.CheckError) as ctx:
+            ow.validate_json_feed(feed_json(as_of="2026-12-20"), today=FEED_TODAY)
+        self.assertIn("stale", str(ctx.exception))
+        with self.assertRaises(ow.CheckError) as ctx:
+            ow.validate_json_feed(feed_json(as_of="2026-12-23"), today=FEED_TODAY)
+        self.assertIn("future", str(ctx.exception))
+        without_as_of = json.loads(feed_json())
+        del without_as_of["as_of"]
+        with self.assertRaises(ow.CheckError):
+            ow.validate_json_feed(json.dumps(without_as_of), today=FEED_TODAY)
+        past = valid_event(next_date="2026-12-21", dates=["2026-12-21"])
+        with self.assertRaises(ow.CheckError) as ctx:
+            ow.validate_json_feed(feed_json([past]), today=FEED_TODAY)
+        self.assertIn("past", str(ctx.exception))
+        today_event = valid_event(next_date="2026-12-22", dates=["2026-12-22"])
+        self.assertIn("events", ow.validate_json_feed(feed_json([today_event]), today=FEED_TODAY))
+        one_day_old = valid_event(next_date="2026-12-23", dates=["2026-12-23"])
+        self.assertIn("events", ow.validate_json_feed(
+            feed_json([one_day_old], as_of="2026-12-21"), today=FEED_TODAY))
 
     def test_ics_validation_rules(self):
         base = ("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Jax//Test//EN\n"
                 "BEGIN:VEVENT\nSUMMARY:X\nDTSTART;VALUE=DATE:20261223\n"
                 "END:VEVENT\nEND:VCALENDAR\n")
-        self.assertEqual(ow.validate_ics(base), "1 events")
+        self.assertEqual(ow.validate_ics(base, today=FEED_TODAY), "1 events")
         folded = ("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Jax//Test//EN\n"
                   "BEGIN:VEVENT\nSUMMARY:Long\n title\nDTSTART:20261223\n"
                   "END:VEVENT\nEND:VCALENDAR\n")
-        self.assertEqual(ow.validate_ics(folded), "1 events")
+        self.assertEqual(ow.validate_ics(folded, today=FEED_TODAY), "1 events")
         header = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Jax//Test//EN\n"
         event = "BEGIN:VEVENT\nSUMMARY:X\nDTSTART:20261223\nEND:VEVENT\n"
         bad_docs = [
@@ -326,15 +355,24 @@ class FeedTests(unittest.TestCase):
         for doc in bad_docs:
             with self.subTest(doc=doc[:60]):
                 with self.assertRaises(ow.CheckError):
-                    ow.validate_ics(doc)
+                    ow.validate_ics(doc, today=FEED_TODAY)
+        past = header + "BEGIN:VEVENT\nSUMMARY:X\nDTSTART;VALUE=DATE:20261221\nEND:VEVENT\nEND:VCALENDAR\n"
+        with self.assertRaises(ow.CheckError) as ctx:
+            ow.validate_ics(past, today=FEED_TODAY)
+        self.assertIn("past", str(ctx.exception))
+        today_doc = header + "BEGIN:VEVENT\nSUMMARY:X\nDTSTART;VALUE=DATE:20261222\nEND:VEVENT\nEND:VCALENDAR\n"
+        self.assertEqual(ow.validate_ics(today_doc, today=FEED_TODAY), "1 events")
+        invalid = header + "BEGIN:VEVENT\nSUMMARY:X\nDTSTART:nope\nEND:VEVENT\nEND:VCALENDAR\n"
+        with self.assertRaises(ow.CheckError):
+            ow.validate_ics(invalid, today=FEED_TODAY)
 
     def test_rss_validation_rules(self):
         good = ("<rss><channel><title>t</title><item><title>a</title>"
                 "<link>https://x</link><description>d</description></item>"
                 "</channel></rss>")
-        self.assertEqual(ow.validate_rss(good), "1 items")
+        self.assertEqual(ow.validate_rss(good, today=FEED_TODAY), "1 items")
         commented = "<!-- <!DOCTYPE rss> -->" + good
-        self.assertEqual(ow.validate_rss(commented), "1 items")
+        self.assertEqual(ow.validate_rss(commented, today=FEED_TODAY), "1 items")
         bad_docs = [
             "",
             "<rss><channel></channel></rss>",
@@ -348,7 +386,21 @@ class FeedTests(unittest.TestCase):
         for doc in bad_docs:
             with self.subTest(doc=doc[:60]):
                 with self.assertRaises(ow.CheckError):
-                    ow.validate_rss(doc)
+                    ow.validate_rss(doc, today=FEED_TODAY)
+        stale = ("<rss><channel><title>t</title><item><title>a</title>"
+                 "<link>https://x</link><description>d</description>"
+                 "<guid isPermaLink=\"false\">jve-evt-1-2026-12-21</guid>"
+                 "</item></channel></rss>")
+        with self.assertRaises(ow.CheckError) as ctx:
+            ow.validate_rss(stale, today=FEED_TODAY)
+        self.assertIn("past", str(ctx.exception))
+        future = stale.replace("2026-12-21", "2026-12-23")
+        self.assertEqual(ow.validate_rss(future, today=FEED_TODAY), "1 items")
+        pub_stale = good.replace(
+            "<description>d</description>",
+            "<description>d</description><pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>")
+        with self.assertRaises(ow.CheckError):
+            ow.validate_rss(pub_stale, today=FEED_TODAY)
 
 
 class EndpointTests(unittest.TestCase):
@@ -459,15 +511,49 @@ class EndpointTests(unittest.TestCase):
             FakeResponse(200, read_repo("feeds", "events.rss").encode("utf-8"),
                          {"content-type": "application/json"}),
         ])
-        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=opener)
+        feed_day = real_feed_today()
+        feed_now = dt.datetime.combine(feed_day, dt.time(17, 0), tzinfo=dt.timezone.utc)
+        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=opener, now=feed_now)
         self.assertEqual([r.state for r in results], ["pass", "fail", "pass", "fail"])
         self.assertIn("Content-Type", results[1].detail)
         self.assertIn("Content-Type", results[3].detail)
 
         failures = FakeOpener([FakeResponse(503, b"", {}) for _ in range(4)])
-        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=failures)
+        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=failures, now=feed_now)
         self.assertEqual([r.state for r in results], ["fail", "fail", "fail", "fail"])
         self.assertTrue(all("HTTP 503" in r.detail for r in results))
+
+    def test_feed_checks_reject_stale_and_past_dates(self):
+        html = b"<html><head><title>Jax Vendor Events</title></head><body>ok</body></html>"
+        ics = ("BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Jax//Test//EN\n"
+               "BEGIN:VEVENT\nSUMMARY:X\nDTSTART;VALUE=DATE:20261223\n"
+               "END:VEVENT\nEND:VCALENDAR\n")
+        rss = ("<rss><channel><title>t</title><item><title>a</title>"
+               "<link>https://x</link><description>d</description>"
+               "<guid isPermaLink=\"false\">jve-evt-1-2026-12-23</guid>"
+               "</item></channel></rss>")
+        now = dt.datetime(2026, 12, 22, 17, 0, tzinfo=dt.timezone.utc)
+        stale_json = feed_json(as_of="2026-12-20")
+        opener = FakeOpener([
+            FakeResponse(200, html, {"content-type": "text/html"}),
+            FakeResponse(200, stale_json.encode("utf-8"), {"content-type": "application/json"}),
+            FakeResponse(200, ics.encode("utf-8"), {"content-type": "text/calendar"}),
+            FakeResponse(200, rss.encode("utf-8"), {"content-type": "application/xml"}),
+        ])
+        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=opener, now=now)
+        self.assertEqual([r.state for r in results], ["pass", "fail", "pass", "pass"])
+        self.assertIn("stale", results[1].detail)
+
+        past_json = feed_json([valid_event(next_date="2026-12-21", dates=["2026-12-21"])])
+        opener = FakeOpener([
+            FakeResponse(200, html, {"content-type": "text/html"}),
+            FakeResponse(200, past_json.encode("utf-8"), {"content-type": "application/json"}),
+            FakeResponse(200, ics.encode("utf-8"), {"content-type": "text/calendar"}),
+            FakeResponse(200, rss.encode("utf-8"), {"content-type": "application/xml"}),
+        ])
+        results = ow.check_public_feeds("https://jaxvendorevents.com/", opener=opener, now=now)
+        self.assertEqual([r.state for r in results], ["pass", "fail", "pass", "pass"])
+        self.assertIn("past", results[1].detail)
 
     def test_homepage_requires_html_and_title(self):
         wrong_type = FakeOpener([

@@ -13,6 +13,9 @@ Needs SUPABASE_URL and SUPABASE_SERVICE_KEY (GitHub Actions secrets; never print
 Optional: KNOCK_API_KEY and KNOCK_WORKFLOW_KEY for email. Without them the notifications stay in
 the member's inbox on the site (market_outbox), which is where they read them anyway.
 
+A pass that cannot read or write the database, or cannot send a queued email, exits 1. It never
+reports success after an API error.
+
   python3 scripts/apps_tick.py            # one pass
   python3 scripts/apps_tick.py --dry-run  # report what would change
 """
@@ -23,26 +26,39 @@ import sys
 import urllib.error
 import urllib.request
 
+
+class TickError(Exception):
+    """A pass failed; the message is safe to print in a public log."""
+
+
 DRY = "--dry-run" in sys.argv
 TODAY = dt.date.today()
 NOW = dt.datetime.now(dt.timezone.utc)
 CHANGED = {"closed_programs": 0, "expired_offers": 0, "trimmed": 0, "promoted": 0,
            "reminders": 0, "sent": 0}
 
+BASE = ""
+KEY = ""
+
 
 def env(name, required=True):
     v = os.environ.get(name, "").strip()
     if not v and required:
-        print(f"missing {name}; nothing to do")
-        sys.exit(1)
+        raise TickError(f"missing {name}; nothing to do")
     return v
 
 
-BASE = env("SUPABASE_URL").rstrip("/") + "/rest/v1"
-KEY = env("SUPABASE_SERVICE_KEY")
+def configure():
+    global BASE, KEY
+    url = env("SUPABASE_URL").rstrip("/") + "/rest/v1"
+    key = env("SUPABASE_SERVICE_KEY")
+    BASE, KEY = url, key
 
 
 def req(method, path, body=None, prefer="return=representation"):
+    if not BASE or not KEY:
+        configure()
+    endpoint = path.split("?")[0]
     r = urllib.request.Request(
         BASE + "/" + path, method=method,
         data=json.dumps(body).encode() if body is not None else None,
@@ -50,20 +66,35 @@ def req(method, path, body=None, prefer="return=representation"):
                  "Content-Type": "application/json", "Prefer": prefer})
     try:
         with urllib.request.urlopen(r, timeout=60) as res:
+            status = int(getattr(res, "status", None) or res.getcode() or 0)
             raw = res.read().decode()
-            return res.status, (json.loads(raw) if raw.strip() else None)
     except urllib.error.HTTPError as e:
-        detail = e.read().decode()[:400]
-        print(f"  ! {method} {path.split('?')[0]} -> {e.code} {detail}")
-        return e.code, None
+        try:
+            detail = e.read().decode("utf-8", "replace")[:400]
+        except Exception:
+            detail = ""
+        print(f"  ! {method} {endpoint} -> {e.code} {detail}")
+        raise TickError(f"{method} {endpoint} failed with HTTP {e.code}") from None
     except urllib.error.URLError as e:
         print(f"  ! network: {e.reason}")
-        return 0, None
+        raise TickError(f"{method} {endpoint} failed: network error: {e.reason}") from None
+    except (TimeoutError, OSError) as e:
+        print(f"  ! network: {e}")
+        raise TickError(f"{method} {endpoint} failed: network error: {e}") from None
+    if not 200 <= status < 300:
+        raise TickError(f"{method} {endpoint} failed with HTTP {status}")
+    try:
+        return status, (json.loads(raw) if raw.strip() else None)
+    except ValueError:
+        raise TickError(f"{method} {endpoint} returned invalid JSON") from None
 
 
 def get(path):
     st, rows = req("GET", path)
-    return rows if st == 200 and isinstance(rows, list) else []
+    if st != 200 or not isinstance(rows, list):
+        what = "a non-list response" if st == 200 else f"HTTP {st}"
+        raise TickError(f"GET {path.split('?')[0]} returned {what}")
+    return rows
 
 
 def day(value):
@@ -78,7 +109,9 @@ def patch(table, ids, patch_body):
         return True
     quoted = ",".join(ids)
     st, _ = req("PATCH", f"{table}?id=in.({quoted})", patch_body)
-    return st in (200, 204)
+    if not 200 <= st < 300:
+        raise TickError(f"PATCH {table} failed with HTTP {st}")
+    return True
 
 
 def notify(rows):
@@ -89,7 +122,9 @@ def notify(rows):
         return len(rows)
     st, _ = req("POST", "market_outbox?on_conflict=dedupe_key", rows,
                 prefer="resolution=ignore-duplicates,return=minimal")
-    return len(rows) if st in (200, 201, 204) else 0
+    if not 200 <= st < 300:
+        raise TickError(f"POST market_outbox failed with HTTP {st}")
+    return len(rows)
 
 
 # ---------------------------------------------------------------------------
@@ -201,6 +236,7 @@ def deliver():
     due = get("market_outbox?select=id,user_email,kind,subject,body,href&sent_at=is.null"
               "&user_email=not.is.null&limit=100")
     sent = []
+    failed = 0
     for row in due:
         body = json.dumps({
             "recipients": [row["user_email"]],
@@ -212,26 +248,40 @@ def deliver():
             f"https://api.knock.app/v1/workflows/{wf}/trigger", data=body, method="POST",
             headers={"Authorization": "Bearer " + api, "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(r, timeout=30):
+            with urllib.request.urlopen(r, timeout=30) as res:
+                status = int(getattr(res, "status", None) or res.getcode() or 0)
+                if status and not 200 <= status < 300:
+                    raise TickError(f"HTTP {status}")
                 sent.append(row["id"])
-        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, TickError) as e:
+            failed += 1
             print(f"  ! knock {row['id']}: {e}")
     if sent and not DRY:
-        req("PATCH", "market_outbox?id=in.(%s)" % ",".join(sent),
-            {"sent_at": NOW.isoformat()})
+        st, _ = req("PATCH", "market_outbox?id=in.(%s)" % ",".join(sent),
+                    {"sent_at": NOW.isoformat()})
+        if not 200 <= st < 300:
+            raise TickError(f"PATCH market_outbox failed with HTTP {st}")
     CHANGED["sent"] = len(sent)
     print(f"emails sent: {len(sent)}")
+    if failed:
+        raise TickError(f"{failed} Knock email(s) failed")
 
 
 def log(note):
     if DRY:
         print("dry run:", note)
         return
-    req("POST", "automation_runs", {"job": "apps_tick", "changed": sum(CHANGED.values()),
-                                    "note": note}, prefer="return=minimal")
+    st, _ = req("POST", "automation_runs", {"job": "apps_tick", "changed": sum(CHANGED.values()),
+                                            "note": note}, prefer="return=minimal")
+    if not 200 <= st < 300:
+        raise TickError(f"POST automation_runs failed with HTTP {st}")
 
 
-if __name__ == "__main__":
+def run(argv=None):
+    global DRY
+    DRY = "--dry-run" in (sys.argv[1:] if argv is None else argv)
+    for key in CHANGED:
+        CHANGED[key] = 0
     print(f"apps_tick {NOW.isoformat()}{' (dry run)' if DRY else ''}")
     close_programs()
     fill_booths()
@@ -239,4 +289,16 @@ if __name__ == "__main__":
     total = sum(CHANGED.values())
     print("changed:", json.dumps(CHANGED))
     log(json.dumps(CHANGED))
-    sys.exit(0)
+    return 0
+
+
+def main(argv=None):
+    try:
+        return run(argv)
+    except TickError as exc:
+        print(f"apps_tick failed: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

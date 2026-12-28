@@ -173,7 +173,8 @@ can't change them), refuse applications past the deadline, turn an approval past
 waitlist place, hold an approved booth for 7 days, and promote the next waitlisted vendor when a booth is
 given up. `.github/workflows/apps-tick.yml` runs `scripts/apps_tick.py` hourly (`:23`) to close expired
 programs, expire unclaimed offers, trim over-capacity approvals, fill free booths, and queue reminders
-into `market_outbox` (shown in `ws-inbox.js`). Email is optional: set `KNOCK_API_KEY` and
+into `market_outbox` (shown in `ws-inbox.js`). The pass exits 1 when a Supabase or Knock API call fails,
+so a failed run is never reported as a green one. Email is optional: set `KNOCK_API_KEY` and
 `KNOCK_WORKFLOW_KEY` as Actions secrets and the same rows go out by email. `SUPABASE_URL` and
 `SUPABASE_SERVICE_KEY` are the existing Actions secrets.
 
@@ -369,15 +370,17 @@ nothing to the database, and uses only read permissions (`actions: read` for run
   content type, and validates feed structure (JSON keys, count match, required event fields, event
   keys limited to the public schema allowlist in `api/events.schema.json`, dates and links; balanced
   ICS calendar/events with `SUMMARY` and `DTSTART` in each event; valid RSS XML with items and no
-  DTD).
+  DTD). The JSON feed is stale when its `as_of` date is more than one day before today in
+  America/New_York time. Event dates in JSON and ICS, and dated RSS items, must not be in the past.
 - **Stripe webhook (optional):** skipped unless `JVE_WEBHOOK_HEALTH_URL` is set. Do not guess the
   host: GitHub Pages is static and cannot receive webhooks. Set it as a repository Actions variable
   to the real health URL (for example `https://<host>/stripe/webhook`). The check requires HTTP 200,
   JSON content type, and `{"configured": true}`; a 503 or a static HTML page fails.
 - **Run it locally:** `python3 scripts/ops_watch.py` (optional `JVE_BASE_URL`, `GITHUB_REPOSITORY`,
-  `GITHUB_TOKEN`, `JVE_WEBHOOK_HEALTH_URL`). Unit tests: `python3 scripts/test_ops_watch.py`.
-  `.github/workflows/watchdog-tests.yml` runs those tests on every pull request and push to `main`;
-  its `watchdog` job is a required PR check. The bundled QA suites run with `npm test --prefix qa`.
+  `GITHUB_TOKEN`, `JVE_WEBHOOK_HEALTH_URL`). Unit tests: `python3 scripts/test_ops_watch.py` and
+  `python3 scripts/test_scheduled_jobs.py`. `.github/workflows/watchdog-tests.yml` runs both on
+  every pull request and push to `main`; its `watchdog` job is a required PR check. The bundled QA
+  suites run with `npm test --prefix qa`.
 - **Limits:** the watchdog runs inside GitHub Actions, so it cannot detect a full GitHub Actions
   outage or its own missed schedule. It does not send a separate alert webhook or deduplicate
   alerts. A failed check shows as a red Actions run with an `::error` annotation and a failed

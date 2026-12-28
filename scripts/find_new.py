@@ -25,7 +25,7 @@ What it does:
     seen before (data/finder_seen.json);
   * adds at most MAX_ADD new listings per run, marked verify_status "unverified",
     found_by "auto-finder", found_on <date>.  The daily check verifies them
-    against the organizer's own page.
+    against the organizer's own page.  The run fails when every source fails.
   * never edits or deletes an existing listing.
 """
 import datetime as dt
@@ -619,6 +619,15 @@ def main(argv):
         except Exception as e:
             report["sources"][name] = {"ok": False, "error": str(e)[:200]}
             log(f"{name}: FAILED {str(e)[:200]}")
+
+    if not SOURCES:
+        print("FAILED: no event sources are configured; refusing to run", file=sys.stderr)
+        return 1
+    if not any(info.get("ok") for info in report["sources"].values()):
+        for name, info in report["sources"].items():
+            print(f"  {name}: {info.get('error', 'failed')}", file=sys.stderr)
+        print("FAILED: every event source failed; refusing to run", file=sys.stderr)
+        return 1
 
     def skip(reason):
         report["skipped"][reason] = report["skipped"].get(reason, 0) + 1
