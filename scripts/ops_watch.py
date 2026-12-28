@@ -24,6 +24,13 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
+
+try:
+    from zoneinfo import ZoneInfo
+    FEED_TZ = ZoneInfo("America/New_York")
+except Exception:  # pragma: no cover - zoneinfo is part of Python 3.9+
+    FEED_TZ = dt.timezone(dt.timedelta(hours=-5))
 
 DEFAULT_REPO = "Jax-Vendor-Events/jaxvendorevents"
 DEFAULT_BASE_URL = "https://jaxvendorevents.com/"
@@ -32,6 +39,7 @@ GITHUB_API = "https://api.github.com"
 USER_AGENT = "JveOpsWatch/1.0 (+https://jaxvendorevents.com/)"
 MAX_BYTES = 5 * 1024 * 1024
 TIMEOUT_SECONDS = 20
+FEED_MAX_AGE_DAYS = 1
 LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 # workflow file, label, stale limit in minutes
@@ -237,6 +245,18 @@ def _is_date(value):
     return True
 
 
+def _coerce_today(value=None):
+    if value is None:
+        return dt.datetime.now(FEED_TZ).date()
+    if isinstance(value, dt.datetime):
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=dt.timezone.utc)
+        return value.astimezone(FEED_TZ).date()
+    if isinstance(value, dt.date):
+        return value
+    raise TypeError("today must be a date or datetime")
+
+
 def _is_https_url(value):
     if not isinstance(value, str) or not value.strip():
         return False
@@ -247,14 +267,15 @@ def _is_https_url(value):
     return parts.scheme == "https" and bool(parts.hostname)
 
 
-def validate_json_feed(text):
+def validate_json_feed(text, today=None):
+    today = _coerce_today(today)
     try:
         data = json.loads(text)
     except (ValueError, TypeError) as exc:
         raise CheckError("not valid JSON: %s" % str(exc)[:120]) from None
     if not isinstance(data, dict):
         raise CheckError("top level is not a JSON object")
-    missing = [k for k in ("name", "home", "count", "events") if k not in data]
+    missing = [k for k in ("name", "home", "count", "as_of", "events") if k not in data]
     if missing:
         raise CheckError("missing key(s): " + ", ".join(missing))
     events, count = data["events"], data["count"]
@@ -266,6 +287,16 @@ def validate_json_feed(text):
         raise CheckError("count is %s but events has %d items" % (count, len(events)))
     if not events:
         raise CheckError("feed has no events")
+    as_of_raw = data.get("as_of")
+    if not _is_date(as_of_raw):
+        raise CheckError("as_of is not a YYYY-MM-DD date")
+    as_of = dt.date.fromisoformat(as_of_raw)
+    age = (today - as_of).days
+    if age < 0:
+        raise CheckError("as_of %s is in the future (today is %s)" % (as_of_raw, today.isoformat()))
+    if age > FEED_MAX_AGE_DAYS:
+        raise CheckError("feed is stale: as_of %s is %d days old (limit %d day(s))"
+                         % (as_of_raw, age, FEED_MAX_AGE_DAYS))
     for i, ev in enumerate(events):
         if not isinstance(ev, dict):
             raise CheckError("event %d is not an object" % i)
@@ -297,6 +328,9 @@ def validate_json_feed(text):
             raise CheckError("event %d dates is not soonest first" % i)
         if dates[0] != ev["next_date"]:
             raise CheckError("event %d next_date is not the first date" % i)
+        if dates[0] < today.isoformat():
+            raise CheckError("event %d next_date %s is in the past (today is %s)"
+                             % (i, dates[0], today.isoformat()))
         if not _is_https_url(ev.get("url")):
             raise CheckError("event %d url is not an https URL" % i)
         for key in ("end_date", "application_deadline"):
@@ -316,7 +350,20 @@ def _ics_lines(text):
     return lines
 
 
-def validate_ics(text):
+def _ics_date(value):
+    if not isinstance(value, str):
+        return None
+    m = re.fullmatch(r"(\d{8})(?:T\d{6}Z?)?", value.strip())
+    if not m:
+        return None
+    try:
+        return dt.datetime.strptime(m.group(1), "%Y%m%d").date()
+    except ValueError:
+        return None
+
+
+def validate_ics(text, today=None):
+    today = _coerce_today(today)
     lines = _ics_lines(text)
     if not lines:
         raise CheckError("ICS is empty")
@@ -340,7 +387,7 @@ def validate_ics(text):
             if stack != ["VCALENDAR"]:
                 raise CheckError("ICS has a VEVENT outside the VCALENDAR")
             stack.append("VEVENT")
-            current = set()
+            current = {}
         elif line == "END:VEVENT":
             if stack != ["VCALENDAR", "VEVENT"]:
                 raise CheckError("ICS END:VEVENT does not close a VEVENT")
@@ -349,11 +396,18 @@ def validate_ics(text):
                 raise CheckError("ICS VEVENT %d has no SUMMARY" % (events + 1))
             if "DTSTART" not in current:
                 raise CheckError("ICS VEVENT %d has no DTSTART" % (events + 1))
+            start = _ics_date(current["DTSTART"])
+            if start is None:
+                raise CheckError("ICS VEVENT %d DTSTART is not a date or timestamp" % (events + 1))
+            if start < today:
+                raise CheckError("ICS VEVENT %d DTSTART %s is in the past (today is %s)"
+                                 % (events + 1, start.isoformat(), today.isoformat()))
             events += 1
             current = None
         elif stack == ["VCALENDAR", "VEVENT"]:
-            prop = line.split(":", 1)[0].split(";", 1)[0].strip().upper()
-            current.add(prop)
+            prop, _, value = line.partition(":")
+            name = prop.split(";", 1)[0].strip().upper()
+            current[name] = value.strip()
         elif stack != ["VCALENDAR"]:
             raise CheckError("ICS line %d is outside the VCALENDAR: %s"
                              % (number, line[:40]))
@@ -368,7 +422,18 @@ def validate_ics(text):
     return "%d events" % events
 
 
-def validate_rss(text):
+def _rss_date(value):
+    try:
+        parsed = parsedate_to_datetime(value)
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=dt.timezone.utc)
+        return parsed.date()
+    except (TypeError, ValueError, IndexError, AttributeError):
+        return None
+
+
+def validate_rss(text, today=None):
+    today = _coerce_today(today)
     raw = text.lstrip("\ufeff").strip()
     if not raw:
         raise CheckError("RSS is empty")
@@ -388,6 +453,10 @@ def validate_rss(text):
     title = channel.find("title")
     if title is None or not (title.text or "").strip():
         raise CheckError("RSS channel has no title")
+    last = channel.find("lastBuildDate")
+    if last is not None and (last.text or "").strip():
+        if _rss_date(last.text.strip()) is None:
+            raise CheckError("RSS channel has an invalid lastBuildDate")
     items = channel.findall("item")
     if not items:
         raise CheckError("RSS has no items")
@@ -396,6 +465,23 @@ def validate_rss(text):
             el = item.find(field)
             if el is None or not (el.text or "").strip():
                 raise CheckError("RSS item %d is missing %s" % (i + 1, field))
+        item_date = None
+        pub = item.find("pubDate")
+        if pub is not None and (pub.text or "").strip():
+            item_date = _rss_date(pub.text.strip())
+            if item_date is None:
+                raise CheckError("RSS item %d has an invalid pubDate" % (i + 1))
+        else:
+            guid = item.find("guid")
+            text_guid = (guid.text or "").strip() if guid is not None else ""
+            m = re.search(r"(\d{4}-\d{2}-\d{2})$", text_guid)
+            if m:
+                if not _is_date(m.group(1)):
+                    raise CheckError("RSS item %d guid date is invalid" % (i + 1))
+                item_date = dt.date.fromisoformat(m.group(1))
+        if item_date is not None and item_date < today:
+            raise CheckError("RSS item %d date %s is in the past (today is %s)"
+                             % (i + 1, item_date.isoformat(), today.isoformat()))
     return "%d items" % len(items)
 
 
@@ -426,7 +512,7 @@ def check_homepage(url, opener=None):
                   "HTTP 200, HTML title found (%d bytes)" % len(resp.body))
 
 
-def _check_feed(url, name, accept, allowed_types, validator, opener=None):
+def _check_feed(url, name, accept, allowed_types, validator, opener=None, today=None):
     display = redact_url(url)
     try:
         resp = fetch(url, accept=accept, opener=opener)
@@ -437,28 +523,29 @@ def _check_feed(url, name, accept, allowed_types, validator, opener=None):
             return Result(name, "fail",
                           "Content-Type %s is not allowed (%s)" % (mtype or "missing", display))
         text = _decode_utf8(resp.body, name)
-        return Result(name, "pass", validator(text))
+        return Result(name, "pass", validator(text, today))
     except CheckError as exc:
         return Result(name, "fail", "%s (%s)" % (exc, display))
     except Exception as exc:
         return Result(name, "fail", "check failed: %s (%s)" % (type(exc).__name__, display))
 
 
-def check_public_feeds(base_url, opener=None):
+def check_public_feeds(base_url, opener=None, now=None):
     base = normalize_base_url(base_url)
+    today = _coerce_today(now)
     return [
         check_homepage(base, opener=opener),
         _check_feed(urllib.parse.urljoin(base, "api/events.json"),
                     "feed api/events.json", "application/json",
-                    {"application/json"}, validate_json_feed, opener=opener),
+                    {"application/json"}, validate_json_feed, opener=opener, today=today),
     ] + [
         _check_feed(urllib.parse.urljoin(base, "feeds/events.ics"),
                     "feed feeds/events.ics", "text/calendar,text/plain",
-                    {"text/calendar", "text/plain"}, validate_ics, opener=opener),
+                    {"text/calendar", "text/plain"}, validate_ics, opener=opener, today=today),
         _check_feed(urllib.parse.urljoin(base, "feeds/events.rss"),
                     "feed feeds/events.rss", "application/rss+xml,application/xml,text/xml",
                     {"application/rss+xml", "application/xml", "text/xml"},
-                    validate_rss, opener=opener),
+                    validate_rss, opener=opener, today=today),
     ]
 
 
@@ -661,7 +748,7 @@ def collect_checks(env=None, opener=None, now=None):
     except ValueError as exc:
         results.append(Result("feeds", "fail", "invalid JVE_BASE_URL: " + str(exc)))
     else:
-        results.extend(check_public_feeds(base, opener=opener))
+        results.extend(check_public_feeds(base, opener=opener, now=now))
 
     results.append(check_webhook(str(env.get(WEBHOOK_ENV) or "").strip(), opener=opener))
     return results
