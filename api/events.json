@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-30T07:49:06Z",
+ "data_updated": "2026-12-30T12:02:14Z",
  "as_of": "2026-12-30",
- "count": 695,
+ "count": 696,
  "events": [
   {
    "id": "af-marco-island-winter-farmers-market-2026-12-30",
@@ -13566,6 +13566,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-lakeside-village-sunday-makers-market-2027-04-25",
+   "details_locked": true
+  },
+  {
+   "id": "af-taste-of-saint-augustine-2027-2027-04-25",
+   "title": "Pop-up market · St. Augustine",
+   "next_date": "2027-04-25",
+   "dates": [
+    "2027-04-25"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "St. Augustine",
+   "county": "St. Johns",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-taste-of-saint-augustine-2027-2027-04-25",
    "details_locked": true
   },
   {
