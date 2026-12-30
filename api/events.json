@@ -6,9 +6,9 @@
  "terms": "Link people to each event's url (or https://jaxvendorevents.com/pro.html to unlock details). Don't scrape the site or resell this data.",
  "home": "https://jaxvendorevents.com/",
  "upgrade_url": "https://jaxvendorevents.com/pro.html",
- "data_updated": "2026-12-28T19:16:19Z",
- "as_of": "2026-12-29",
- "count": 666,
+ "data_updated": "2026-12-30T07:49:06Z",
+ "as_of": "2026-12-30",
+ "count": 695,
  "events": [
   {
    "id": "af-marco-island-winter-farmers-market-2026-12-30",
@@ -73,7 +73,8 @@
     "2027-02-10",
     "2027-02-17",
     "2027-02-24",
-    "2027-03-03"
+    "2027-03-03",
+    "2027-03-10"
    ],
    "end_date": null,
    "recurring": true,
@@ -1453,6 +1454,28 @@
    "details_locked": true
   },
   {
+   "id": "af-gainesville-ribs-and-rnb-festival-2027-01-09",
+   "title": "Festival · Gainesville",
+   "next_date": "2027-01-09",
+   "dates": [
+    "2027-01-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Gainesville",
+   "county": "Alachua",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-gainesville-ribs-and-rnb-festival-2027-01-09",
+   "details_locked": true
+  },
+  {
    "id": "af-moon-grove-winter-farmers-market-2027-01-09",
    "title": "Holiday farmers market · Tarpon Springs",
    "next_date": "2027-01-09",
@@ -1516,6 +1539,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-odessa-trinity-winter-crafters-market-2027-01-09",
+   "details_locked": true
+  },
+  {
+   "id": "af-orlando-fire-and-flavor-festival-2027-01-09",
+   "title": "Festival · Orlando",
+   "next_date": "2027-01-09",
+   "dates": [
+    "2027-01-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-orlando-fire-and-flavor-festival-2027-01-09",
    "details_locked": true
   },
   {
@@ -2516,6 +2561,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-hoggetowne-winter-medieval-faire-2027-01-16",
+   "details_locked": true
+  },
+  {
+   "id": "af-lakeland-blue-crabs-and-rnb-festival-2027-01-16",
+   "title": "Festival · Lakeland",
+   "next_date": "2027-01-16",
+   "dates": [
+    "2027-01-16"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Lakeland",
+   "county": "Polk",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-lakeland-blue-crabs-and-rnb-festival-2027-01-16",
    "details_locked": true
   },
   {
@@ -4252,6 +4319,28 @@
    "details_locked": true
   },
   {
+   "id": "af-whimsy-market-united-in-faith-2027-01-24",
+   "title": "Pop-up market · Altoona",
+   "next_date": "2027-01-24",
+   "dates": [
+    "2027-01-24"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Altoona",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-whimsy-market-united-in-faith-2027-01-24",
+   "details_locked": true
+  },
+  {
    "id": "af-marco-island-wednesday-farmers-market-2026-12-16",
    "title": "Farmers market · Marco Island",
    "next_date": "2027-01-27",
@@ -5312,6 +5401,28 @@
    "details_locked": true
   },
   {
+   "id": "af-northside-winter-market-2027-02-06",
+   "title": "Holiday market · Jacksonville",
+   "next_date": "2027-02-06",
+   "dates": [
+    "2027-02-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-northside-winter-market-2027-02-06",
+   "details_locked": true
+  },
+  {
    "id": "af-panama-city-beach-food-truck-and-craft-beer-festiv-2027-02-06",
    "title": "Craft & art festival · Panama City Beach",
    "next_date": "2027-02-06",
@@ -5470,6 +5581,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-trinity-winter-saturday-market-2027-02-06",
+   "details_locked": true
+  },
+  {
+   "id": "af-umatilla-big-orange-day-2027-02-06",
+   "title": "Pop-up market · Umatilla",
+   "next_date": "2027-02-06",
+   "dates": [
+    "2027-02-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Umatilla",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-umatilla-big-orange-day-2027-02-06",
    "details_locked": true
   },
   {
@@ -5849,6 +5982,28 @@
    "details_locked": true
   },
   {
+   "id": "af-deerfield-beach-art-stroll-2027-02-12",
+   "title": "Pop-up market · Deerfield Beach",
+   "next_date": "2027-02-12",
+   "dates": [
+    "2027-02-12"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Deerfield Beach",
+   "county": "Broward",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-deerfield-beach-art-stroll-2027-02-12",
+   "details_locked": true
+  },
+  {
    "id": "af-olustee-festival-2027-02-12",
    "title": "Festival · Lake City",
    "next_date": "2027-02-12",
@@ -6225,6 +6380,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-fort-myers-made-with-love-arts-and-crafts-fair-2027-02-13",
+   "details_locked": true
+  },
+  {
+   "id": "af-gainesville-food-truck-festival-2027-02-13",
+   "title": "Festival · Gainesville",
+   "next_date": "2027-02-13",
+   "dates": [
+    "2027-02-13"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Gainesville",
+   "county": "Alachua",
+   "region": "North Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-gainesville-food-truck-festival-2027-02-13",
    "details_locked": true
   },
   {
@@ -9019,6 +9196,50 @@
    "details_locked": true
   },
   {
+   "id": "af-manatee-county-food-fest-and-craft-fair-2027-03-06",
+   "title": "Craft & art festival · Bradenton",
+   "next_date": "2027-03-06",
+   "dates": [
+    "2027-03-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Bradenton",
+   "county": "Manatee",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-manatee-county-food-fest-and-craft-fair-2027-03-06",
+   "details_locked": true
+  },
+  {
+   "id": "af-northside-spring-market-2027-03-06",
+   "title": "Pop-up market · Jacksonville",
+   "next_date": "2027-03-06",
+   "dates": [
+    "2027-03-06"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-northside-spring-market-2027-03-06",
+   "details_locked": true
+  },
+  {
    "id": "af-orlando-pancakes-and-booze-art-show-2027-03-06",
    "title": "Craft & art market · Orlando",
    "next_date": "2027-03-06",
@@ -9283,6 +9504,28 @@
    "details_locked": true
   },
   {
+   "id": "af-taste-of-punta-gorda-2027-03-07",
+   "title": "Pop-up market · Punta Gorda",
+   "next_date": "2027-03-07",
+   "dates": [
+    "2027-03-07"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Punta Gorda",
+   "county": "Charlotte",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-taste-of-punta-gorda-2027-03-07",
+   "details_locked": true
+  },
+  {
    "id": "af-marco-island-spring-wednesday-farmers-market-2027-03-10",
    "title": "Farmers market · Marco Island",
    "next_date": "2027-03-10",
@@ -9346,6 +9589,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-port-orange-spring-girls-night-out-2027-03-11",
+   "details_locked": true
+  },
+  {
+   "id": "af-reggae-rise-up-music-festival-2027-03-11",
+   "title": "Festival · Saint Petersburg",
+   "next_date": "2027-03-11",
+   "dates": [
+    "2027-03-11"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Saint Petersburg",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-reggae-rise-up-music-festival-2027-03-11",
    "details_locked": true
   },
   {
@@ -10496,6 +10761,28 @@
    "details_locked": true
   },
   {
+   "id": "af-jacksonville-pickle-festival-2027-03-20",
+   "title": "Festival · Jacksonville",
+   "next_date": "2027-03-20",
+   "dates": [
+    "2027-03-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-jacksonville-pickle-festival-2027-03-20",
+   "details_locked": true
+  },
+  {
    "id": "af-lake-helen-strawberry-fest-2027-03-20",
    "title": "Festival · Lake Helen",
    "next_date": "2027-03-20",
@@ -10825,6 +11112,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-tampa-oddities-and-art-market-2027-03-20",
+   "details_locked": true
+  },
+  {
+   "id": "af-umatilla-easter-market-2027-03-20",
+   "title": "Holiday market · Umatilla",
+   "next_date": "2027-03-20",
+   "dates": [
+    "2027-03-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Umatilla",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-umatilla-easter-market-2027-03-20",
    "details_locked": true
   },
   {
@@ -11384,6 +11693,28 @@
    "details_locked": true
   },
   {
+   "id": "af-saint-augustine-flower-and-garden-expo-2027-2027-03-27",
+   "title": "Festival · St. Augustine",
+   "next_date": "2027-03-27",
+   "dates": [
+    "2027-03-27"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "St. Augustine",
+   "county": "St. Johns",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-augustine-flower-and-garden-expo-2027-2027-03-27",
+   "details_locked": true
+  },
+  {
    "id": "af-saint-james-city-spring-island-market-2027-03-27",
    "title": "Pop-up market · Saint James City",
    "next_date": "2027-03-27",
@@ -11891,6 +12222,50 @@
    "details_locked": true
   },
   {
+   "id": "af-saint-petersburg-beerfest-weekend-renaissance-fair-2027-04-03",
+   "title": "Pop-up market · Pinellas Park",
+   "next_date": "2027-04-03",
+   "dates": [
+    "2027-04-03"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinellas Park",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-petersburg-beerfest-weekend-renaissance-fair-2027-04-03",
+   "details_locked": true
+  },
+  {
+   "id": "af-spring-frolic-2027-04-03",
+   "title": "Pop-up market · Pierson",
+   "next_date": "2027-04-03",
+   "dates": [
+    "2027-04-03"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pierson",
+   "county": "Volusia",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-spring-frolic-2027-04-03",
+   "details_locked": true
+  },
+  {
    "id": "af-tampa-home-and-garden-show-2027-04-03",
    "title": "Pop-up market · Tampa",
    "next_date": "2027-04-03",
@@ -12068,6 +12443,28 @@
    "details_locked": true
   },
   {
+   "id": "af-delray-beach-affair-2027-04-09",
+   "title": "Pop-up market · Delray Beach",
+   "next_date": "2027-04-09",
+   "dates": [
+    "2027-04-09"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Delray Beach",
+   "county": "Palm Beach",
+   "region": "Southeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-delray-beach-affair-2027-04-09",
+   "details_locked": true
+  },
+  {
    "id": "af-bartow-antique-market-2027-04-10",
    "title": "Craft & art market · Bartow",
    "next_date": "2027-04-10",
@@ -12087,6 +12484,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-bartow-antique-market-2027-04-10",
+   "details_locked": true
+  },
+  {
+   "id": "af-daytona-beach-arts-fest-2027-04-10",
+   "title": "Festival · Daytona Beach",
+   "next_date": "2027-04-10",
+   "dates": [
+    "2027-04-10"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Daytona Beach",
+   "county": "Volusia",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-daytona-beach-arts-fest-2027-04-10",
    "details_locked": true
   },
   {
@@ -12354,6 +12773,28 @@
    "details_locked": true
   },
   {
+   "id": "af-saint-petersburg-swashbuckler-weekend-renaissance--2027-04-10",
+   "title": "Pop-up market · Pinellas Park",
+   "next_date": "2027-04-10",
+   "dates": [
+    "2027-04-10"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinellas Park",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-petersburg-swashbuckler-weekend-renaissance--2027-04-10",
+   "details_locked": true
+  },
+  {
    "id": "af-south-miami-night-market-2027-04-10",
    "title": "Pop-up market · South Miami",
    "next_date": "2027-04-10",
@@ -12461,6 +12902,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=af-wesley-chapel-harvest-market-at-the-grove-2026-12-27",
+   "details_locked": true
+  },
+  {
+   "id": "af-bonita-springs-sunday-art-and-soul-night-2027-04-14",
+   "title": "Pop-up market · Bonita Springs",
+   "next_date": "2027-04-14",
+   "dates": [
+    "2027-04-14"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Bonita Springs",
+   "county": "Lee",
+   "region": "Southwest",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-bonita-springs-sunday-art-and-soul-night-2027-04-14",
    "details_locked": true
   },
   {
@@ -12597,6 +13060,28 @@
    "details_locked": true
   },
   {
+   "id": "af-saint-petersburg-bacchanal-weekend-renaissance-fai-2027-04-17",
+   "title": "Pop-up market · Pinellas Park",
+   "next_date": "2027-04-17",
+   "dates": [
+    "2027-04-17"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinellas Park",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-petersburg-bacchanal-weekend-renaissance-fai-2027-04-17",
+   "details_locked": true
+  },
+  {
    "id": "af-sunny-vibes-saturday-market-2027-04-17",
    "title": "Pop-up market · Orlando",
    "next_date": "2027-04-17",
@@ -12707,6 +13192,28 @@
    "details_locked": true
   },
   {
+   "id": "af-conway-sunday-community-market-2027-04-18",
+   "title": "Pop-up market · Orlando",
+   "next_date": "2027-04-18",
+   "dates": [
+    "2027-04-18"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Orlando",
+   "county": "Orange",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-conway-sunday-community-market-2027-04-18",
+   "details_locked": true
+  },
+  {
    "id": "af-fort-myers-spring-arts-and-crafts-fair-2027-04-18",
    "title": "Craft & art festival · Fort Myers",
    "next_date": "2027-04-18",
@@ -12792,6 +13299,28 @@
    "application_deadline": null,
    "verified": false,
    "url": "https://jaxvendorevents.com/#e=sc-jax-veg-fest-2027-04-18",
+   "details_locked": true
+  },
+  {
+   "id": "af-altoona-girl-s-day-out-2027-04-20",
+   "title": "Pop-up market · Altoona",
+   "next_date": "2027-04-20",
+   "dates": [
+    "2027-04-20"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Altoona",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-altoona-girl-s-day-out-2027-04-20",
    "details_locked": true
   },
   {
@@ -12924,6 +13453,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-saint-james-city-outdoor-island-market-2027-04-24",
+   "details_locked": true
+  },
+  {
+   "id": "af-saint-petersburg-gnomecore-weekend-renaissance-fai-2027-04-24",
+   "title": "Pop-up market · Pinellas Park",
+   "next_date": "2027-04-24",
+   "dates": [
+    "2027-04-24"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Pinellas Park",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-petersburg-gnomecore-weekend-renaissance-fai-2027-04-24",
    "details_locked": true
   },
   {
@@ -13062,6 +13613,28 @@
    "details_locked": true
   },
   {
+   "id": "af-altoona-mother-s-day-girl-s-day-out-2027-05-01",
+   "title": "Pop-up market · Altoona",
+   "next_date": "2027-05-01",
+   "dates": [
+    "2027-05-01"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Altoona",
+   "county": "Lake",
+   "region": "Central",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-altoona-mother-s-day-girl-s-day-out-2027-05-01",
+   "details_locked": true
+  },
+  {
    "id": "af-fort-myers-blueberry-fest-2027-05-01",
    "title": "Festival · Fort Myers",
    "next_date": "2027-05-01",
@@ -13107,6 +13680,28 @@
    "details_locked": true
   },
   {
+   "id": "af-northside-saturday-market-2027-05-01",
+   "title": "Pop-up market · Jacksonville",
+   "next_date": "2027-05-01",
+   "dates": [
+    "2027-05-01"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Jacksonville",
+   "county": "Duval",
+   "region": "Northeast",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-northside-saturday-market-2027-05-01",
+   "details_locked": true
+  },
+  {
    "id": "af-pinellas-pepper-fest-2027-05-01",
    "title": "Festival · Pinellas Park",
    "next_date": "2027-05-01",
@@ -13127,6 +13722,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=af-pinellas-pepper-fest-2027-05-01",
+   "details_locked": true
+  },
+  {
+   "id": "af-saint-pete-cinco-de-mayo-night-market-2027-2027-05-05",
+   "title": "Pop-up market · Saint Petersburg",
+   "next_date": "2027-05-05",
+   "dates": [
+    "2027-05-05"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Saint Petersburg",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-pete-cinco-de-mayo-night-market-2027-2027-05-05",
    "details_locked": true
   },
   {
@@ -13677,6 +14294,28 @@
    "application_deadline": null,
    "verified": true,
    "url": "https://jaxvendorevents.com/#e=fl-0012",
+   "details_locked": true
+  },
+  {
+   "id": "af-saint-pete-summer-wednesday-night-market-2027-2027-06-02",
+   "title": "Pop-up market · Saint Petersburg",
+   "next_date": "2027-06-02",
+   "dates": [
+    "2027-06-02"
+   ],
+   "end_date": null,
+   "recurring": false,
+   "schedule": null,
+   "city": "Saint Petersburg",
+   "county": "Pinellas",
+   "region": "Tampa Bay",
+   "state": "FL",
+   "category": null,
+   "booth_fee": null,
+   "booth_fee_range": "unknown",
+   "application_deadline": null,
+   "verified": false,
+   "url": "https://jaxvendorevents.com/#e=af-saint-pete-summer-wednesday-night-market-2027-2027-06-02",
    "details_locked": true
   },
   {
